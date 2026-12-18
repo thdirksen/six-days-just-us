@@ -7,12 +7,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Six Days, Just Us">
+<meta name="apple-mobile-web-app-title" content="NY Vacation">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
-<title>Six Days, Just Us · New York 2026 (Cinematic Edition)</title>
+<title>NY Vacation — Six Days, Just Us</title>
 <style>
 @font-face {
   font-family: 'Cormorant Garamond';
@@ -2345,13 +2345,34 @@ body.theme-birthday .chapter-sheet::before {
   background: rgba(217, 188, 130, 0.16);
   border-color: var(--gold);
 }
-@media (max-width: 380px) {
+/* Responsive header: keep all 4 items (brand, chapter, Hotel, revisit) inside narrow screens incl. Fold cover 340-384px */
+@media (max-width: 459px) {
   .editorial-header { padding: 0 10px; gap: 4px; }
-  .brand-trigger { gap: 6px; }
+  .brand-trigger { gap: 6px; flex-shrink: 0; }
   .brand-wordmark { font-size: 13.5px; }
-  .chapter-trigger { font-size: 9px; letter-spacing: 0.11em; padding: 6px 4px; gap: 3px; }
-  .hotel-header-btn { padding: 0 7px; font-size: 8.5px; letter-spacing: 0.1em; }
-  .header-icon-btn { width: 32px; height: 32px; }
+  .chapter-trigger { font-size: 9px; letter-spacing: 0.1em; padding: 6px 4px; gap: 3px; }
+  .header-right-actions { gap: 5px; }
+  .hotel-header-btn {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    padding: 0;
+    gap: 0;
+    justify-content: center;
+    border-radius: 50%;
+  }
+  .hotel-header-btn span { display: none; }
+  .hotel-header-btn svg { width: 14px; height: 14px; }
+  .header-icon-btn { width: 32px; height: 32px; min-width: 32px; }
+}
+@media (max-width: 360px) {
+  .editorial-header { padding: 0 8px; gap: 3px; }
+  .brand-trigger { gap: 5px; }
+  .brand-wordmark { font-size: 13px; }
+  .chapter-trigger { font-size: 8.5px; letter-spacing: 0.07em; padding: 6px 2px; gap: 2px; }
+  .header-right-actions { gap: 4px; }
+  .hotel-header-btn { width: 30px; height: 30px; min-width: 30px; }
+  .header-icon-btn { width: 30px; height: 30px; min-width: 30px; }
 }
 
 /* Walk · Subway · Distance subtle navigation strip on itinerary cards */
