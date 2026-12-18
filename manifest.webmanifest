@@ -1,0 +1,78 @@
+{
+  "name": "Six Days, Just Us",
+  "short_name": "Six Days",
+  "description": "Private Christmas & Birthday New York City Concierge for Thomas & Jill — December 25–30, 2026.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B111D",
+  "theme_color": "#0B111D",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-192-maskable.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Today's Itinerary",
+      "short_name": "Today",
+      "description": "Jump straight to today's chapter in New York",
+      "url": "./index.html?shortcut=today",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Back to Hotel",
+      "short_name": "Hotel",
+      "description": "Walk or subway directions back to Cambria Chelsea",
+      "url": "./index.html?shortcut=hotel",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Memories",
+      "short_name": "Memories",
+      "description": "Open Our Memories & Our New York Story",
+      "url": "./index.html?shortcut=memories",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
