@@ -1,5 +1,5 @@
 /* Six Days, Just Us — Offline-First Service Worker (GitHub Pages Subpath Safe) */
-const CACHE_NAME = 'sdju-pwa-v5';
+const CACHE_NAME = 'sdju-pwa-v6';
 const PRECACHE_URLS = [
   './',
   './index.html',

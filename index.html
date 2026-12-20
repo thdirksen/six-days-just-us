@@ -2724,6 +2724,416 @@ body.theme-birthday .chapter-hero-img {
   object-position: 22% 45%;
 }
 
+
+/* ==========================================================================
+   CHRISTMAS MORNING LUXURY GIFT SEAL & MAGICAL UNWRAP
+   ========================================================================== */
+body.xmas-sealed { overflow: hidden !important; }
+body.xmas-sealed .app-shell,
+body.xmas-sealed #gift-overlay,
+body.xmas-sealed #unveil-overlay { visibility: hidden !important; }
+#admin-modal.over-xmas { z-index: 100010; }
+
+.xmas-seal {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 99999;
+  overflow: hidden;
+  background: #05080F;
+  color: var(--ivory);
+  font-family: var(--sans);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  opacity: 1;
+  transition: opacity 900ms var(--ease-luxury);
+}
+.xg-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 58%, rgba(217, 188, 130, 0.10) 0%, rgba(217, 188, 130, 0.03) 38%, transparent 70%),
+    radial-gradient(ellipse 120% 80% at 50% 110%, rgba(20, 33, 59, 0.9) 0%, transparent 60%),
+    radial-gradient(ellipse 100% 100% at 50% 50%, #0C1424 0%, #080C16 55%, #04060B 100%);
+}
+.xg-bg::after {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border: 0.75px solid rgba(217, 188, 130, 0.20);
+  pointer-events: none;
+}
+.xg-bg::before {
+  content: '';
+  position: absolute;
+  inset: 19px;
+  border: 0.5px solid rgba(217, 188, 130, 0.08);
+  pointer-events: none;
+}
+.xg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+
+.xg-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 460px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(env(safe-area-inset-top, 0px) + 44px) 22px calc(env(safe-area-inset-bottom, 0px) + 54px);
+  text-align: center;
+}
+.xg-copy { width: 100%; }
+.xg-eyebrow {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 24px;
+  letter-spacing: 0.02em;
+  color: var(--gold-light);
+  opacity: 0;
+  animation: xgFadeUp 1100ms var(--ease-luxury) 200ms forwards;
+}
+.xg-title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(30px, 8.6vw, 40px);
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: var(--ivory);
+  margin-top: 6px;
+  opacity: 0;
+  animation: xgFadeUp 1200ms var(--ease-luxury) 420ms forwards;
+}
+.xmas-seal.is-ready .xg-eyebrow { font-style: normal; font-family: var(--sans); font-weight: 400; font-size: 11.5px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); }
+.xmas-seal.is-ready .xg-title { font-style: italic; font-size: clamp(34px, 9.6vw, 44px); }
+.xg-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+  opacity: 0;
+  animation: xgFadeUp 1200ms var(--ease-luxury) 640ms forwards;
+}
+.xg-rule span { display: block; width: 54px; height: 0.75px; background: linear-gradient(90deg, transparent, rgba(217,188,130,.75)); }
+.xg-rule span:last-child { background: linear-gradient(90deg, rgba(217,188,130,.75), transparent); }
+.xg-rule i { display: block; width: 5px; height: 5px; transform: rotate(45deg); border: 0.75px solid var(--gold); }
+
+.xg-gift-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+.xg-aura {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: min(120vw, 560px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(243, 216, 154, 0.26) 0%, rgba(217, 188, 130, 0.10) 34%, rgba(217, 188, 130, 0.02) 58%, transparent 72%);
+  animation: xgBreathe 5.2s ease-in-out infinite;
+  pointer-events: none;
+}
+.xmas-seal.is-ready .xg-aura {
+  background: radial-gradient(circle, rgba(255, 236, 188, 0.42) 0%, rgba(230, 200, 136, 0.18) 32%, rgba(217, 188, 130, 0.05) 58%, transparent 74%);
+  animation: xgPulse 2.6s ease-in-out infinite;
+}
+.xg-gift {
+  position: relative;
+  display: block;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  width: min(84vw, 360px, 46dvh);
+  opacity: 0;
+  animation: xgGiftIn 1400ms var(--ease-luxury) 300ms forwards;
+  -webkit-tap-highlight-color: transparent;
+}
+.xg-float { display: block; animation: xgFloat 6.5s ease-in-out infinite; }
+.xg-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.xg-gift.wobble .xg-svg { animation: xgWobble 900ms var(--ease-soft); }
+.xg-gift.wobble::after {
+  content: '';
+  position: absolute;
+  inset: 8% 4% 6%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 240, 200, 0.32), transparent 65%);
+  animation: xgShimmer 900ms ease-out forwards;
+  pointer-events: none;
+}
+
+.xg-copy-bottom { min-height: 96px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
+.xg-countdown {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  opacity: 0;
+  animation: xgFadeUp 1200ms var(--ease-luxury) 800ms forwards;
+}
+.xg-cd-cell { display: flex; flex-direction: column; align-items: center; min-width: 52px; }
+.xg-cd-num {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--ivory);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 18px rgba(217, 188, 130, 0.22);
+}
+.xg-cd-lbl {
+  margin-top: 7px;
+  font-size: 9.5px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.85;
+}
+.xg-cd-dot { font-family: var(--serif); font-size: 26px; line-height: 1.3; color: rgba(217, 188, 130, 0.55); }
+.xg-sub {
+  margin-top: 16px;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ivory-muted);
+  opacity: 0;
+  animation: xgFadeUp 1200ms var(--ease-luxury) 1000ms forwards;
+}
+.xg-tap-pill {
+  position: relative;
+  overflow: hidden;
+  margin-top: 6px;
+  padding: 14px 30px;
+  border-radius: 999px;
+  border: 0.75px solid rgba(217, 188, 130, 0.62);
+  background: linear-gradient(180deg, rgba(217, 188, 130, 0.16), rgba(217, 188, 130, 0.05));
+  color: var(--gold-light);
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 0 26px rgba(217, 188, 130, 0.16), inset 0 0 14px rgba(217, 188, 130, 0.08);
+  animation: xgPillIn 900ms var(--ease-luxury) both, xgPillGlow 2.8s ease-in-out 900ms infinite;
+}
+.xg-tap-pill::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  left: -60%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 246, 220, 0.38), transparent);
+  transform: skewX(-18deg);
+  animation: xgPillShine 3.2s ease-in-out 1.2s infinite;
+}
+
+.xg-whisper {
+  position: absolute;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 150px);
+  transform: translate(-50%, 8px);
+  max-width: 86%;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(11, 17, 29, 0.86);
+  border: 0.5px solid rgba(217, 188, 130, 0.38);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--gold-light);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 420ms var(--ease-luxury), transform 420ms var(--ease-luxury);
+  z-index: 4;
+  white-space: nowrap;
+}
+.xg-whisper.show { opacity: 1; transform: translate(-50%, 0); }
+
+.xg-monogram {
+  position: absolute;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+  transform: translateX(-50%);
+  z-index: 5;
+  background: none;
+  border: 0;
+  padding: 10px 16px;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: rgba(246, 241, 231, 0.16);
+  cursor: default;
+  -webkit-touch-callout: none;
+}
+.xg-monogram span { font-style: italic; color: rgba(217, 188, 130, 0.18); padding: 0 2px; }
+
+.xg-exit {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 25px);
+  right: 25px;
+  z-index: 6;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 0.5px solid rgba(217, 188, 130, 0.35);
+  background: rgba(11, 17, 29, 0.6);
+  color: rgba(246, 241, 231, 0.62);
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.xg-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 50%, #FFFDF4 0%, #FBEFCF 40%, #F1DDAE 75%, #E6CC95 100%);
+}
+
+/* ---- gift part defaults ---- */
+.xg-cavity, .xg-beam, .xg-inner-light { opacity: 0; }
+.xg-seal-ring { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.xg-lid, .xg-lid-inner, .xg-bow, .xg-loop, .xg-tail, .xg-knot, .xg-wax, .xg-wax-half, .xg-wax-text,
+.xg-rib-v-body, .xg-rib-h-body, .xg-rib-v-lid, .xg-rib-h-lid, .xg-body {
+  transform-box: fill-box;
+}
+
+/* ---- unwrap choreography ---- */
+.xmas-seal.is-unwrapping .xg-copy,
+.xmas-seal.is-unwrapping .xg-whisper,
+.xmas-seal.is-unwrapping .xg-monogram,
+.xmas-seal.is-unwrapping .xg-exit { transition: opacity 500ms ease; opacity: 0 !important; animation: none; }
+.xmas-seal.is-unwrapping .xg-float { animation: none; }
+
+/* 1. awakening & seal break */
+.xmas-seal.phase-awaken .xg-aura { animation: xgAwaken 700ms var(--ease-luxury) forwards; }
+.xmas-seal.phase-awaken .xg-seal-ring { animation: xgSealRing 900ms ease-out forwards; }
+.xmas-seal.phase-awaken .xg-wax-text { animation: xgWaxText 600ms ease-in 160ms forwards; transform-origin: center; }
+.xmas-seal.phase-awaken .xg-wax-l { animation: xgWaxL 820ms var(--ease-soft) 220ms forwards; transform-origin: 100% 100%; }
+.xmas-seal.phase-awaken .xg-wax-r { animation: xgWaxR 820ms var(--ease-soft) 220ms forwards; transform-origin: 0% 100%; }
+
+/* 2. ribbon untying */
+.xmas-seal.phase-ribbon .xg-loop-l { animation: xgLoopL 900ms cubic-bezier(.4,0,.3,1) forwards; transform-origin: 100% 100%; }
+.xmas-seal.phase-ribbon .xg-loop-r { animation: xgLoopR 900ms cubic-bezier(.4,0,.3,1) 60ms forwards; transform-origin: 0% 100%; }
+.xmas-seal.phase-ribbon .xg-knot { animation: xgKnot 800ms ease-in 120ms forwards; transform-origin: center; }
+.xmas-seal.phase-ribbon .xg-tail-l { animation: xgTailL 950ms ease-in 80ms forwards; transform-origin: 100% 0%; }
+.xmas-seal.phase-ribbon .xg-tail-r { animation: xgTailR 950ms ease-in 120ms forwards; transform-origin: 0% 0%; }
+.xmas-seal.phase-ribbon .xg-rib-v-lid { animation: xgRibUp 850ms cubic-bezier(.5,0,.7,.4) 180ms forwards; transform-origin: 50% 100%; }
+.xmas-seal.phase-ribbon .xg-rib-h-lid { animation: xgRibFade 700ms ease-in 260ms forwards; }
+.xmas-seal.phase-ribbon .xg-rib-v-body { animation: xgRibDown 900ms cubic-bezier(.5,0,.6,.5) 220ms forwards; transform-origin: 50% 0%; }
+.xmas-seal.phase-ribbon .xg-rib-h-body { animation: xgRibSplit 900ms ease-in 260ms forwards; transform-origin: center; }
+
+/* 3. lid levitation & light burst */
+.xmas-seal.phase-lid .xg-cavity { animation: xgFadeIn 300ms ease-out forwards; }
+.xmas-seal.phase-lid .xg-inner-light { animation: xgInner 900ms ease-out 120ms forwards; }
+.xmas-seal.phase-lid .xg-lid { animation: xgLidLift 1150ms cubic-bezier(.2,.7,.25,1) forwards; transform-origin: 80% 0%; }
+.xmas-seal.phase-lid .xg-beam { animation: xgBeam 1100ms var(--ease-luxury) 120ms forwards; transform-origin: 50% 100%; transform-box: fill-box; }
+.xmas-seal.phase-lid .xg-shadow { animation: xgShadow 1100ms ease-out forwards; }
+
+/* 4. champagne reveal */
+.xmas-seal.is-revealing .xg-flash { animation: xgFlash 1050ms ease-in-out forwards; }
+.xmas-seal.is-revealing .xg-stage { transition: opacity 500ms ease 200ms; opacity: 0; }
+.xmas-seal.is-revealing .xg-canvas { transition: opacity 600ms ease 300ms; opacity: 0; }
+.xmas-seal.is-revealing { transition: opacity 380ms ease 680ms; opacity: 0; }
+
+@keyframes xgFadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes xgGiftIn { from { opacity: 0; transform: translateY(22px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes xgFadeIn { to { opacity: 1; } }
+@keyframes xgBreathe { 0%, 100% { opacity: .7; transform: translate(-50%, -50%) scale(1); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.07); } }
+@keyframes xgPulse { 0%, 100% { opacity: .75; transform: translate(-50%, -50%) scale(1); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); } }
+@keyframes xgFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes xgWobble { 0% { transform: rotate(0) scale(1); } 18% { transform: rotate(-2.4deg) scale(1.015); } 40% { transform: rotate(2deg); } 62% { transform: rotate(-1.2deg); } 82% { transform: rotate(.6deg); } 100% { transform: rotate(0) scale(1); } }
+@keyframes xgShimmer { 0% { opacity: 0; transform: scale(.8); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.15); } }
+@keyframes xgPillIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes xgPillGlow { 0%, 100% { box-shadow: 0 0 22px rgba(217,188,130,.14), inset 0 0 14px rgba(217,188,130,.08); } 50% { box-shadow: 0 0 38px rgba(239,224,191,.34), inset 0 0 18px rgba(217,188,130,.16); } }
+@keyframes xgPillShine { 0% { left: -60%; } 45%, 100% { left: 120%; } }
+
+@keyframes xgAwaken { to { opacity: 1; transform: translate(-50%, -50%) scale(1.22); filter: brightness(1.35); } }
+@keyframes xgSealRing { 0% { opacity: .95; transform: scale(.6); } 100% { opacity: 0; transform: scale(3.2); } }
+@keyframes xgWaxText { to { opacity: 0; } }
+@keyframes xgWaxL { 0% { transform: translate(0,0) rotate(0); } 35% { transform: translate(-2px, 1px) rotate(-6deg); } 100% { opacity: 0; transform: translate(-16px, -34px) rotate(-38deg) scale(.7); } }
+@keyframes xgWaxR { 0% { transform: translate(0,0) rotate(0); } 35% { transform: translate(2px, 1px) rotate(6deg); } 100% { opacity: 0; transform: translate(16px, -34px) rotate(38deg) scale(.7); } }
+@keyframes xgLoopL { 0% { transform: translate(0,0) rotate(0); } 40% { transform: translate(-6px, -10px) rotate(-14deg) scale(1.04); } 100% { opacity: 0; transform: translate(-70px, -120px) rotate(-48deg) scale(.9); } }
+@keyframes xgLoopR { 0% { transform: translate(0,0) rotate(0); } 40% { transform: translate(6px, -10px) rotate(14deg) scale(1.04); } 100% { opacity: 0; transform: translate(70px, -120px) rotate(48deg) scale(.9); } }
+@keyframes xgKnot { 0% { transform: scale(1); } 100% { opacity: 0; transform: translateY(-70px) scale(.6) rotate(12deg); } }
+@keyframes xgTailL { 0% { transform: rotate(0); } 45% { transform: rotate(10deg) translateY(-4px); } 100% { opacity: 0; transform: translate(-50px, -90px) rotate(40deg); } }
+@keyframes xgTailR { 0% { transform: rotate(0); } 45% { transform: rotate(-10deg) translateY(-4px); } 100% { opacity: 0; transform: translate(50px, -90px) rotate(-40deg); } }
+@keyframes xgRibUp { 0% { transform: translateY(0) scaleY(1); } 100% { opacity: 0; transform: translateY(-150px) scaleY(1.15) skewX(6deg); } }
+@keyframes xgRibFade { to { opacity: 0; transform: translateY(-40px); } }
+@keyframes xgRibDown { 0% { transform: translateY(0); } 30% { transform: translateY(3px); } 100% { opacity: 0; transform: translateY(120px) scaleY(.9); } }
+@keyframes xgRibSplit { 0% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1.35); opacity: 0; } }
+@keyframes xgLidLift { 0% { transform: translate(0, 0) rotate(0); opacity: 1; } 55% { transform: translate(8px, -70px) rotate(-5deg); opacity: 1; } 85% { opacity: .9; } 100% { opacity: 0; transform: translate(40px, -150px) rotate(-14deg); } }
+@keyframes xgInner { 0% { opacity: 0; } 40% { opacity: 1; } 100% { opacity: .9; } }
+@keyframes xgBeam { 0% { opacity: 0; transform: scaleY(.2) scaleX(.7); } 45% { opacity: 1; } 100% { opacity: .85; transform: scaleY(1) scaleX(1); } }
+@keyframes xgShadow { to { opacity: .4; transform: scale(1.04); } }
+@keyframes xgFlash { 0% { opacity: 0; } 55% { opacity: 1; } 100% { opacity: 1; } }
+
+@media (max-height: 700px) {
+  .xg-stage { padding-top: calc(env(safe-area-inset-top, 0px) + 30px); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 40px); }
+  .xg-gift { width: min(78vw, 320px, 42dvh); }
+  .xg-cd-num { font-size: 34px; }
+  .xg-copy-bottom { min-height: 80px; }
+}
+@media (min-width: 600px) {
+  .xg-gift { width: min(60vw, 400px, 48dvh); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xg-eyebrow, .xg-title, .xg-rule, .xg-gift, .xg-countdown, .xg-sub { opacity: 1 !important; }
+}
+
+.xmas-admin-section { margin-top: 18px; padding-top: 14px; border-top: 0.5px solid var(--hairline); }
+.xmas-admin-note { font-size: 11.5px; color: var(--ivory-muted); margin-top: 6px; }
+.xmas-admin-note b { color: var(--gold-light); font-weight: 500; }
+.xmas-admin-btns { display: grid; gap: 8px; margin-top: 10px; }
+.xmas-admin-btns .lux-btn { width: 100%; }
+
+.xg-preview-tag {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 26px);
+  left: 26px;
+  z-index: 6;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 0.5px solid rgba(217, 188, 130, 0.22);
+  color: rgba(217, 188, 130, 0.5);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.xg-preview-tag[hidden] { display: none; }
+/* After the magical unwrap, the welcome letter is already fully lit beneath the champagne fade */
+#gift-overlay.xg-instant .reveal-hero-img,
+#gift-overlay.xg-instant .reveal-top-crest,
+#gift-overlay.xg-instant .reveal-eyebrow,
+#gift-overlay.xg-instant .reveal-headline .hl-line,
+#gift-overlay.xg-instant .reveal-rule,
+#gift-overlay.xg-instant .reveal-dates,
+#gift-overlay.xg-instant .reveal-letter,
+#gift-overlay.xg-instant .reveal-cta-wrap {
+  animation: none !important;
+  opacity: 1 !important;
+}
+
 </style>
 </head>
 <body>
@@ -2799,7 +3209,7 @@ body.theme-birthday .chapter-hero-img {
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-window.APP_CONFIG = {"title":"Six Days, Just Us · New York 2026 (Cinematic Edition)","brand":"Six Days, Just Us","subtitle":"New York · Christmas & Birthday 2026","coupleNames":"Thomas & Jill","tripDates":"December 25–30, 2026","defaultView":"day1","chapterLocksEnabled":false,"adminTapTarget":5,"giftReveal":{"eyebrow":"CHRISTMAS & BIRTHDAY · 2026","headline":"Six Days. One City. Just Us.","dates":"December 25–30, 2026","heroImg":"d1_hero","greeting":"Jill,","paragraphs":["This year, I wanted to give you something more than a present. I wanted to give us an adventure.","Six days to explore, laugh, eat incredible food, celebrate your birthday, and make memories together.","I've taken care of the planning. All you have to do is enjoy it with me.","Merry Christmas and Happy Birthday."],"signature":"Love, Thomas","buttonLabel":"Open Our Adventure"},"chapters":{"day1":{"num":1,"short":"Dec 25","title":"Christmas in New York","unlockUtc":null,"unlockLabel":"Open Christmas Morning","teaser":"Our holiday adventure begins the moment we touch down."},"day2":{"num":2,"short":"Dec 26","title":"Above the City","unlockUtc":"2026-12-26T02:00:00Z","unlockLabel":"Dec 25 at 9:00 PM ET","teaser":"A hidden downtown alley, cobblestone streets, and a view you won't forget when the city turns gold."},"day3":{"num":3,"short":"Dec 27","title":"Beyond Manhattan","unlockUtc":"2026-12-27T02:00:00Z","unlockLabel":"Dec 26 at 9:00 PM ET","teaser":"Keys in hand, open road ahead — we pick a direction and let curiosity lead the way."},"day4":{"num":4,"short":"Dec 28","title":"A City of Possibilities","unlockUtc":"2026-12-28T02:00:00Z","unlockLabel":"Dec 27 at 9:00 PM ET","teaser":"Four corners of the city, no rush, no rules — just wherever the morning pulls us."},"day5":{"num":5,"short":"Dec 29","title":"All About You","unlockUtc":"2026-12-29T02:00:00Z","unlockLabel":"Dec 28 at 9:00 PM ET","teaser":"A whole day saved just for your birthday — with a few surprises I've been keeping under wraps."},"day6":{"num":6,"short":"Dec 30","title":"Until Next Time","unlockUtc":"2026-12-30T02:00:00Z","unlockLabel":"Dec 29 at 9:00 PM ET","teaser":"One last slow morning in Chelsea before we carry New York home with us."},"story":{"num":7,"short":"Story","title":"Our New York Story","unlockUtc":"2026-12-30T05:00:00Z","unlockLabel":"Dec 30 at 12:00 AM ET","teaser":"Six days we'll always remember — our photographs, favorite places, and keepsake collage."}},"personalNotes":{"day:day1":"Merry Christmas, my love. Enjoy a slow morning at home, and tonight we'll fly to New York together. When we get to Chelsea, it's straight to sleep. The city will be waiting for us in the morning.","stop:top-of-the-rock":"I thought this would be the perfect place for us to watch the city light up together.","day:day3":"No schedule today — just you, me, a warm car, and whichever road sounds best over morning coffee.","stop:friends-apartment":"I saved this little corner of New York especially for your birthday.","stop:friends-experience":"Could we BE any more excited for your birthday?","stop:mama-mia-44sw":"Happy birthday, my love. Here's to homemade pasta, a glass raised to you, and every year ahead of us."},"storyClosing":{"message":"Of all the things we saw in New York, my favorite part was sharing it with you.","signature":"Love, Thomas"},"edition":"Cinematic Luxury & Motion Edition"};
+window.APP_CONFIG = {"title":"Six Days, Just Us · New York 2026 (Cinematic Edition)","brand":"Six Days, Just Us","subtitle":"New York · Christmas & Birthday 2026","coupleNames":"Thomas & Jill","tripDates":"December 25–30, 2026","defaultView":"day1","chapterLocksEnabled":false,"christmasSealEnabled":false,"christmasUnlockIso":"2026-12-25T05:00:00-06:00","adminTapTarget":5,"giftReveal":{"eyebrow":"CHRISTMAS & BIRTHDAY · 2026","headline":"Six Days. One City. Just Us.","dates":"December 25–30, 2026","heroImg":"d1_hero","greeting":"Jill,","paragraphs":["This year, I wanted to give you something more than a present. I wanted to give us an adventure.","Six days to explore, laugh, eat incredible food, celebrate your birthday, and make memories together.","I've taken care of the planning. All you have to do is enjoy it with me.","Merry Christmas and Happy Birthday."],"signature":"Love, Thomas","buttonLabel":"Open Our Adventure"},"chapters":{"day1":{"num":1,"short":"Dec 25","title":"Christmas in New York","unlockUtc":null,"unlockLabel":"Open Christmas Morning","teaser":"Our holiday adventure begins the moment we touch down."},"day2":{"num":2,"short":"Dec 26","title":"Above the City","unlockUtc":"2026-12-26T02:00:00Z","unlockLabel":"Dec 25 at 9:00 PM ET","teaser":"A hidden downtown alley, cobblestone streets, and a view you won't forget when the city turns gold."},"day3":{"num":3,"short":"Dec 27","title":"Beyond Manhattan","unlockUtc":"2026-12-27T02:00:00Z","unlockLabel":"Dec 26 at 9:00 PM ET","teaser":"Keys in hand, open road ahead — we pick a direction and let curiosity lead the way."},"day4":{"num":4,"short":"Dec 28","title":"A City of Possibilities","unlockUtc":"2026-12-28T02:00:00Z","unlockLabel":"Dec 27 at 9:00 PM ET","teaser":"Four corners of the city, no rush, no rules — just wherever the morning pulls us."},"day5":{"num":5,"short":"Dec 29","title":"All About You","unlockUtc":"2026-12-29T02:00:00Z","unlockLabel":"Dec 28 at 9:00 PM ET","teaser":"A whole day saved just for your birthday — with a few surprises I've been keeping under wraps."},"day6":{"num":6,"short":"Dec 30","title":"Until Next Time","unlockUtc":"2026-12-30T02:00:00Z","unlockLabel":"Dec 29 at 9:00 PM ET","teaser":"One last slow morning in Chelsea before we carry New York home with us."},"story":{"num":7,"short":"Story","title":"Our New York Story","unlockUtc":"2026-12-30T05:00:00Z","unlockLabel":"Dec 30 at 12:00 AM ET","teaser":"Six days we'll always remember — our photographs, favorite places, and keepsake collage."}},"personalNotes":{"day:day1":"Merry Christmas, my love. Enjoy a slow morning at home, and tonight we'll fly to New York together. When we get to Chelsea, it's straight to sleep. The city will be waiting for us in the morning.","stop:top-of-the-rock":"I thought this would be the perfect place for us to watch the city light up together.","day:day3":"No schedule today — just you, me, a warm car, and whichever road sounds best over morning coffee.","stop:friends-apartment":"I saved this little corner of New York especially for your birthday.","stop:friends-experience":"Could we BE any more excited for your birthday?","stop:mama-mia-44sw":"Happy birthday, my love. Here's to homemade pasta, a glass raised to you, and every year ahead of us."},"storyClosing":{"message":"Of all the things we saw in New York, my favorite part was sharing it with you.","signature":"Love, Thomas"},"edition":"Cinematic Luxury & Motion Edition"};
 window.DAYS_DATA = {"day1":{"id":"day1","num":1,"short":"Dec 25","date":"Friday, Dec 25, 2026","title":"Christmas in <em>New York</em>","subtitle":"Christmas Day · Relaxed Morning at Home, Houston Layover & Midnight Arrival","kicker":"NYC · Day 1 of 6 · Thomas & Jill 🎄","theme":"xmas","hero":"d1_hero","heroAlt":"The Rockefeller Center Christmas Tree lit up at night","sunrise":"7:18 AM","sunset":"4:33 PM","chips":["Dec 25","DSM → IAH → EWR · 12:20 AM ET","Carmel Sedan · 1:00 AM","Cambria Chelsea · 5 Nights"],"timeline":[{"time":"Morning","label":"🎄 Christmas at Home","jump":"flight-ua6117-dsm-iah"},{"time":"2:54 PM CT","label":"✈️ DSM → IAH","jump":"flight-ua6117-dsm-iah"},{"time":"5:25 PM CT","label":"⏳ Houston Layover","jump":"flight-ua1444-iah-ewr"},{"time":"7:55 PM CT","label":"✈️ IAH → EWR","jump":"flight-ua1444-iah-ewr"},{"time":"1:00 AM ET","label":"🚗 Carmel Sedan","jump":"carmel-ewr-pickup"},{"time":"~1:40 AM ET","label":"🏨 Cambria Chelsea","jump":"cambria-chelsea-checkin"}],"plan":[{"grp":"Christmas Morning at Home · Afternoon Flight to Houston"},{"id":"flight-ua6117-dsm-iah","k":"Flight · United Express · 2:54 PM CT","img":"","n":"Fly DSM → IAH · UA6117","s":"Departs Des Moines 2:54 PM CT · arrives Houston 5:25 PM CT · Seats Thomas 21D · Jill 22D","cap":"The lobby at Des Moines International Airport.","d":"Enjoy a relaxed Christmas morning and lunch at home first. Aim to be at Des Moines International about 1.5–2 hours before the 2:54 PM departure for holiday-week lines. Your seats are <b>21D and 22D</b>: window seats on the right side, one behind the other. <b>Houston layover · 2 hr 30 min:</b> land 5:25 PM CT, next flight 7:55 PM CT. United Clubs in Terminal C (near Gates C1 and C33) and Terminal E (between E11 and E12) are open until 9:00 PM; the Terminal B club is open until 8:00 PM.","l":"United check-in counters and the departure screens showing <b>UA6117</b> to Houston.","h":"Scheduled 2:54 PM CT → 5:25 PM CT. Operated by Mesa Airlines as United Express. Check the United app for gate and any holiday delays.","q":"Des Moines International Airport"},{"note":"layover","ic":"⏳","t":"Houston layover · 2 hr 30 min","b":"Land in Houston at <b>5:25 PM CT</b>, next flight <b>7:55 PM CT</b>. A relaxed connection with time for dinner. The United Clubs in <b>Terminal C</b> (near Gates C1 and C33) and <b>Terminal E</b> (between E11 and E12) are open until <b>9:00 PM</b>, and the <b>Terminal B</b> club until <b>8:00 PM</b>. Check the arrival screens for your departure gate and terminal."},{"grp":"Evening · Houston → Newark"},{"id":"flight-ua1444-iah-ewr","k":"Flight · United · 7:55 PM CT","img":"","n":"Fly IAH → EWR · UA1444","s":"Departs Houston 7:55 PM CT · lands Newark 12:20 AM ET (Sat, Dec 26) · Seats Jill 22A · Thomas 22C","cap":"A United Airlines jet at Newark Liberty.","d":"Second leg, overnight to Newark. You're in the same row, <b>22A and 22C</b>, with one seat between you. On the usual December approach, landing south, the left side (A windows) often gets the Manhattan skyline view. The clock jumps one hour when you land (Central → Eastern).","l":"United's Terminal C at Newark. Follow signs toward baggage claim after landing.","h":"Scheduled 7:55 PM CT → 12:20 AM ET (Sat, Dec 26). Your Carmel pickup is booked for 1:00 AM and tracks this flight.","q":"Newark Liberty International Airport Terminal C"},{"grp":"After Midnight · Newark → Manhattan (Sat, Dec 26)"},{"id":"carmel-ewr-pickup","k":"Transfer · Carmel Luxury Sedan · Sat, Dec 26 · 1:00 AM ET","img":"","n":"Carmel Car & Limousine Pickup","s":"Trip #18353790 · Curbside (OUT) at Newark · to Cambria Chelsea, 123 W 28th St","d":"Your Luxury Sedan is booked for <b>1:00 AM ET on Saturday, Dec 26</b>, about 40 minutes after UA1444 lands at 12:20 AM. The reservation lists the pickup as <b>OUT</b> (curbside) and tracks flight UA1444. Destination: Cambria Hotel Chelsea, 123 W 28th St. Carmel reservations: <a href=\"tel:+18666666666\">1-866-666-6666</a>.","cap":"Curbside outside Terminal C, Newark Liberty, United's terminal.","noNav":true,"noDetails":true},{"id":"cambria-chelsea-checkin","k":"Hotel · Check-in · ~1:35–1:45 AM ET (Sat, Dec 26)","img":"d1_cambria","n":"Check In at Cambria Hotel Chelsea","s":"123 W 28th St, between 6th & 7th Ave","cap":"West 28th Street near the Cambria Hotel Chelsea.","d":"Home base for all five nights (Dec 25–30). Estimated arrival <b>~1:35–1:45 AM ET on Saturday, Dec 26</b>, about 25–35 minutes after the 1:00 AM Carmel pickup. Front desk is open 24 hours for check-in. The hotel's <b>Social Circle</b> restaurant and lobby bar are downstairs; at this hour, it's fine to just head up to the room.","l":"The Cambria Hotel entrance on W 28th St, between 6th and 7th Ave.","h":"Front desk 24 hours · Hotel (212) 244-4477","tel":"+12122444477","telLabel":"Call hotel","q":"Cambria Hotel New York Chelsea 123 W 28th St New York NY 10001"},{"grp":"Holiday Lights Nearby · Save for Another Evening"},{"note":"walk","ic":"🎄","t":"Save these for another evening","b":"You'll reach the hotel around 1:40 AM, so tonight is just check-in and sleep. All three nearby lights are within about a 10-minute walk of the hotel and can be seen from the sidewalk at night on another evening of the trip. Bundle up."},{"id":"macys-herald-square-windows","k":"Holiday Lights · ~6 min walk north","img":"d1_macys","n":"Macy's Herald Square Holiday Windows","s":"34th St & Broadway · 2026 windows run Nov 19 – Jan 4","cap":"Holiday garlands and lights over the Macy's entrance at Herald Square.","d":"Walk north on 6th or 7th Ave to 34th St. This year's windows tell the story of a lost blue hippo from the Macy's Thanksgiving Day Parade, with animated toy-filled windows along 34th Street. A classic first-night Christmas sight.","l":"The big Macy's star logo, wreaths and garlands over the arched entrances, and the lit display windows along 34th St and Broadway.","h":"Street-facing windows are lit and viewable from the sidewalk in the evening. The store itself is closed or on holiday hours on Christmas Day.","q":"Macy's Herald Square New York"},{"id":"empire-state-building-christmas-lights","k":"Holiday Lights · ~8–10 min walk","img":"d1_esb","n":"Empire State Building Christmas Lights","s":"350 5th Ave at 34th St · one block east of Herald Square","cap":"The Empire State Building lit up at night.","d":"From Macy's, walk one block east on 34th St to 5th Ave. On Christmas Day the tower lights shine in <b>red and white stripes with a Christmas tree swirling in the mast</b>, per the building's December 2026 lighting calendar. An iconic first-night photo from the sidewalk.","l":"The red-and-white striped tower and the lit mast at the top. Look up from 34th St & 5th Ave or a block south for the full view.","h":"Exterior view from the street at night. No ticket needed to see the lights.","q":"Empire State Building 350 5th Ave New York"},{"id":"madison-square-park","k":"Holiday Lights · ~7–10 min walk south","img":"d1_msp","n":"Madison Square Park Holiday Tree","s":"23rd St & 5th Ave · the 2026 holiday tree by the Reflecting Pool","cap":"The lit holiday tree in Madison Square Park on a winter night.","d":"From the Empire State Building, head south on 5th Ave about 11 blocks, or from the hotel walk east on 28th to 5th Ave and south to 23rd. A quieter, pretty tree to end the night, then it's an easy walk back west to the hotel.","l":"The glowing Norway spruce beside the Reflecting Pool, with the Flatiron Building just south of the park.","h":"Park open daily, generally 6 AM–1 AM. Tree lit in the evening.","q":"Madison Square Park Holiday Tree New York"},{"id":"rockefeller-center-christmas-tree","k":"Optional Bonus · If wide awake","img":"d1_rock","n":"Rockefeller Center Christmas Tree","s":"Rockefeller Plaza, 49th–50th St · ~20–25 min walk or a short taxi/subway","cap":"The Rockefeller Center Christmas Tree at night.","d":"Only if you're still wide awake and want the big one. About 1.2 miles north of the hotel: a taxi is easiest late at night, or take the uptown <b>F/M</b> from 23 St (6th Ave) to 47–50 Sts–Rockefeller Center.","l":"The giant lit Norway spruce above the skating rink, with the golden Prometheus statue in front.","h":"Christmas Day 2026: the tree is lit for all 24 hours. Expect crowds during holiday week.","q":"Rockefeller Center Christmas Tree New York"}],"food":[{"grp":"In the hotel · zero walking"},{"id":"cambria-social-circle","k":"Hotel Bar & Bistro · downstairs","img":"d1_cambria","n":"Social Circle at Cambria Chelsea","s":"Inside the hotel, 123 W 28th St · casual bar & bistro","cap":"West 28th Street near the Cambria Hotel Chelsea.","d":"The easiest option if anything is still open when you arrive: the hotel's own relaxed bar and bistro, with casual dishes and craft beer. No need to go back outside.","l":"Just off the hotel lobby.","h":"Regular hours: restaurant dinner daily 4–10 PM, lobby bar daily 4–11 PM. Christmas Day hours aren't posted, so ask the front desk or call (212) 244-4477 when you check in.","tel":"+12122444477","telLabel":"Call hotel","q":"Cambria Hotel New York Chelsea 123 W 28th St New York NY 10001"},{"grp":"Irish pubs · a few minutes' walk"},{"id":"tara-mor","k":"Irish Pub · ~4 min walk","img":"d1_tara","n":"Tara Mór Irish Pub","s":"150 W 30th St, between 6th & 7th Ave · cozy Irish pub near Penn Station","cap":"Eighth Avenue near West 29th–30th Street, a block from Tara Mór.","d":"A warm, casual Irish pub two blocks north of the hotel. Handy for a late drink on another evening; the kitchen serves a Christmas dinner menu earlier in the day.","l":"The Irish pub storefront at 150 W 30th St.","h":"Christmas Day 2026: open, per Tara Mór's own Christmas Day page. Kitchen serves Christmas dinner 1–6 PM, and the bar stays open late afterward (no closing time posted). Call to confirm: (646) 868-7884.","tel":"+16468687884","telLabel":"Call","q":"Tara Mor 150 W 30th St New York NY"},{"id":"mollys-shebeen","k":"Irish Pub · ~15–18 min walk or short taxi","img":"d1_mollys","n":"Molly's Shebeen","s":"287 3rd Ave, between E 22nd & E 23rd St · classic Irish pub, open late","cap":"Third Avenue at night, a few blocks from Molly's Shebeen.","d":"A classic, cozy Irish pub on Third Avenue. A bit farther, so a short taxi is easiest late at night.","l":"The pub front at 287 3rd Ave, just south of E 23rd St.","h":"Christmas Day 2026: Molly's events calendar lists Friday, Dec 25, 11 AM–4 AM. Still worth a quick call: (212) 889-3361.","tel":"+12128893361","telLabel":"Call","q":"Molly's Shebeen 287 3rd Ave New York NY"},{"grp":"Classic diners & pizza · toward Penn Station / 34th St"},{"id":"tick-tock-diner","k":"Classic Diner · ~10 min walk","img":"d1_ticktock","n":"Tick Tock Diner","s":"481 8th Ave at W 34th St · big classic diner across from Penn Station","cap":"The neon-lit windows and gold doors of Tick Tock Diner at night.","d":"A big, old-school New York diner: booths, a long menu, and comfort-food classics any time of day or night. Walk north on 7th Ave to 34th, then west to 8th Ave.","l":"The glowing \"TICK TOCK\" sign and neon-framed windows on the corner of 8th Ave & 34th St.","h":"Listed as open 24 hours, 7 days a week. No separate Christmas Day hours are posted, so call ahead on Christmas Day: (212) 268-8444.","tel":"+12122688444","telLabel":"Call","q":"Tick Tock Diner 481 8th Ave New York NY"},{"id":"skylight-diner","k":"Classic Diner · ~12 min walk","img":"d1_skylight","n":"Skylight Diner","s":"402 W 34th St, between 8th & 9th Ave · retro diner","cap":"The blue-tiled Skylight Diner storefront with its \"SKYLIGHT DINER\" awning on West 34th Street.","d":"A retro diner known for big omelettes and diner classics, one block past Tick Tock on W 34th St.","l":"The blue mosaic-tile front and the white \"SKYLIGHT DINER\" lettering on the awning.","h":"Listed as open 24 hours, every day. No separate Christmas Day hours are posted, so call ahead on Christmas Day: (212) 244-0395.","tel":"+12122440395","telLabel":"Call","q":"Skylight Diner 402 W 34th St New York NY"},{"id":"ny-pizza-suprema","k":"NYC Pizza · ~6–8 min walk","img":"d1_suprema","n":"NY Pizza Suprema","s":"413 8th Ave, between W 30th & W 31st St · classic slice shop across from MSG","cap":"The NY Pizza Suprema storefront on Eighth Avenue.","d":"A longtime New York slice shop, easy for a late slice on the way back to the hotel. Walk west on 28th to 8th Ave, then north.","l":"The red \"NY Pizza Suprema\" sign on 8th Ave across from Madison Square Garden.","h":"Listed as open daily 10:30 AM–midnight. Christmas Day hours aren't posted, so call ahead: (212) 594-8939.","tel":"+12125948939","telLabel":"Call","q":"NY Pizza Suprema 413 8th Ave New York NY"},{"note":"backup","ic":"🏪","t":"Late-night backup","b":"Manhattan bodegas and delis around 7th and 8th Ave often stay open late, but holiday hours vary. Check the door before heading out late."}],"chapterTitle":"Christmas in New York","chapterSub":"A relaxed Christmas at home, an evening flight through Houston, and a midnight arrival in New York.","featuredIds":["cambria-chelsea-checkin","rockefeller-center-christmas-tree"],"reservedIds":[],"chapterPoetic":"Christmas morning at home, an evening flight through Houston, and a midnight arrival—settle into Chelsea and let New York wait until morning."},"day2":{"id":"day2","num":2,"short":"Dec 26","date":"Saturday, Dec 26, 2026","title":"Brunch downtown, <em>sunset up top.</em>","subtitle":"Freemans, Nolita & SoHo, then Top of the Rock for 4:34 PM sunset","kicker":"NYC · Day 2 of 6 · Thomas & Jill","theme":"nyc","hero":"d2_hero","heroAlt":"Looking south from Top of the Rock at dusk","sunrise":"7:18 AM","sunset":"4:34 PM","chips":["Dec 26","Top of the Rock · 3:30 PM","Downtown & Midtown"],"timeline":[{"time":"10:00 AM","label":"🚇 Leave Hotel","jump":"d2-leave"},{"time":"10:30 AM","label":"🍳 Freemans","jump":"freemans"},{"time":"12:45 PM","label":"🍕 Lombardi's","jump":"lombardis-pizza"},{"time":"3:30 PM","label":"🏙️ Top of the Rock","jump":"top-of-the-rock"},{"time":"4:34 PM+","label":"🎄 Midtown Lights","jump":"rockefeller-center-christmas-tree"}],"plan":[{"grp":"Morning · Lower East Side & Nolita"},{"id":"freemans","k":"Meal · 10:30 AM · Suggested","img":"d2_alley","n":"Brunch at Freemans","s":"2 Freeman Alley, off Rivington St · Lower East Side","cap":"Street art on the walls of Freeman Alley.","d":"Tucked at the dead end of mural-covered Freeman Alley. Cozy colonial-tavern vibe with classic brunch plates. 11 AM works too.","l":"Follow the street art all the way to the end of Freeman Alley — look for the painted heart mural.","h":"<b>Sat brunch:</b> 10:00 AM–3:30 PM (dinner 5–10 PM).","q":"Freemans 2 Freeman Alley New York"},{"id":"lombardis-pizza","k":"Meal · 12:45 PM · Cash only","img":"d2_lombardis","n":"Lombardi's Pizza","s":"32 Spring St · America's first licensed pizzeria (1905)","cap":"Lombardi's red awning at Spring & Mott.","d":"On your saved list — about a 5-min walk from Freeman Alley. Classic coal-fired thin-crust pies. <b>Bring cash</b> (ATM inside).","l":"The bright red awning at the corner of Spring and Mott Streets.","h":"<b>Sat:</b> 11:30 AM–11:00 PM. Cash only.","q":"Lombardi's Pizza 32 Spring St New York"},{"note":"wander","ic":"🚶","t":"12:00–2:45 PM · Wander Nolita & SoHo","b":"Browse the brick streets of Nolita (Mott & Elizabeth Sts) and SoHo's cast-iron blocks (Greene & Mercer Sts) — all walkable before heading uptown."},{"grp":"Afternoon · Top of the Rock Sunset"},{"id":"top-of-the-rock","k":"Booked · 3:30 PM ET","bday":true,"bbadge":"🎟️ Booked · 3:30 PM","img":"d2_totr_door","n":"Top of the Rock","s":"2 adults · Reserved for 3:30 PM","cap":"The Top of the Rock entrance under its blue marquee on 50th St.","d":"Your timed-entry tickets are booked for <b>3:30 PM ET</b> — right before the <b>4:34 PM sunset</b>. Stay up top as the sky turns and the city lights come on. E-tickets are in Thomas's email.","l":"Blue <b>OBSERVATION DECK</b> marquee on 50th St between 5th & 6th Aves.","h":"Open daily until midnight. Arrive ~10 minutes early.","q":"Top of the Rock 30 Rockefeller Plaza New York"},{"grp":"Dusk & Evening · Holiday Lights + Nightcap"},{"id":"rockefeller-center-christmas-tree","k":"Sight · After sunset","img":"d2_tree","n":"Rockefeller Center Christmas Tree & Rink","s":"Right downstairs from Top of the Rock · Free","cap":"The Rockefeller Center Christmas Tree above the skating rink.","d":"Step right out from 30 Rock to see the towering tree glowing above the ice rink, plus the Channel Gardens and golden Prometheus statue leading out to 5th Ave.","l":"View the lit tree from rink level, then walk out through Channel Gardens toward 5th Ave.","h":"Lit daily 5:00 AM–midnight. Free to view.","q":"Rockefeller Center Christmas Tree New York"},{"id":"st-patricks-cathedral","k":"Sight · Across 5th Ave","img":"d2_stpat","n":"St. Patrick's Cathedral","s":"5th Ave between 50th & 51st Sts · Free","cap":"St. Patrick's Cathedral twin spires on Fifth Avenue.","d":"Twin-spired Gothic cathedral directly across 5th Ave from Rockefeller Center. Worth stepping inside for a quiet 5-minute pause.","l":"The two stone spires and carved bronze front doors.","h":"Open daily ~6:30 AM–8:45 PM. Free admission.","q":"St. Patrick's Cathedral New York"},{"id":"saks-fifth-ave-windows","k":"Sight · Across 5th Ave","img":"d2_saks","n":"Saks Fifth Avenue Holiday Windows","s":"611 5th Ave · Holiday displays & light show","cap":"Decorated Saks Fifth Avenue holiday windows along Fifth Avenue.","d":"Walk along the decorated holiday window displays facing St. Patrick's Cathedral and catch the light show on the facade.","l":"The glowing windows along 5th Ave between 49th and 50th Sts.","h":"Windows lit all evening.","q":"Saks Fifth Avenue 611 5th Ave New York"},{"id":"bryant-park-winter-village","k":"Sight · ~10-min walk south","img":"d2_bryant","n":"Bryant Park Winter Village","s":"6th Ave & 42nd St · Holiday market huts & rink","cap":"The rows of lit shop huts and skating rink at Bryant Park.","d":"A free-admission European-style holiday market of little shop huts wrapped around the skating rink behind the New York Public Library.","l":"Lit holiday kiosks and the skating rink behind NYPL.","h":"<b>Sat shops:</b> 10:00 AM–8:00 PM · food kiosks & rink open later.","q":"Bryant Park Winter Village New York"}],"around":[{"grp":"Downtown · Near Freemans & Nolita"},{"id":"freeman-alley-art","k":"Sight · Lower East Side","img":"d2_alley","n":"Freeman Alley Street Art","s":"Off Rivington St · Right at brunch","cap":"Ever-changing murals covering Freeman Alley.","d":"A narrow dead-end alley covered in ever-changing murals and the way in to Freemans.","l":"The big painted heart: \"If you're reading this, I hope something great happens to you.\"","h":"Public alley, always open.","q":"Freeman Alley Rivington St New York"},{"id":"nolita-streets","k":"Sight · Nolita","img":"d2_nolita","n":"Nolita Streets & Cafés","s":"Mott & Elizabeth Sts · Steps from Lombardi's","cap":"Brick storefronts and boutiques in Nolita.","d":"Low brick buildings, independent boutiques, and cozy cafés between Spring, Houston, the Bowery, and Lafayette.","l":"Mott and Elizabeth Streets, just north of Spring St.","h":"Most shops open ~11 AM–7 PM.","q":"Elizabeth Street and Spring Street New York"},{"id":"soho-cast-iron-district","k":"Sight · SoHo","img":"d2_soho","n":"SoHo Cast-Iron Buildings","s":"Greene & Mercer Sts · ~10-min walk west","cap":"19th-century cast-iron facades in SoHo.","d":"Rows of 19th-century cast-iron shop fronts with tall arched windows along Broadway and the cobblestone side streets.","l":"Greene and Mercer Streets between Canal and Houston.","h":"Public streets, always open.","q":"Greene Street SoHo New York"},{"grp":"Midtown · Evening Picks (Choose One)"},{"id":"roosevelt-island-tram","k":"Evening · Skyline Ride","img":"d2_tram","n":"Roosevelt Island Tram","s":"59th St & 2nd Ave · $3 OMNY tap-to-pay","cap":"Roosevelt Island Tramway gliding alongside the Queensboro Bridge.","d":"Glides over the East River with sweeping skyline views — magical once the lights are on after dark. About 4 minutes each way; ~15-min walk east from Rockefeller Center.","l":"The red steel frame of the Manhattan tram station at 2nd Ave & E 60th St.","h":"Runs 6:00 AM–2:00 AM daily. Same $3 OMNY tap as the subway.","q":"Roosevelt Island Tramway station 59th St and 2nd Ave New York"},{"id":"the-campbell","k":"Evening · Cocktail Bar","img":"d2_gct","n":"The Campbell (Grand Central)","s":"15 Vanderbilt Ave · Ornate 1920s bar","cap":"Grand Central Terminal, home to The Campbell.","d":"The ornate 1920s office bar Jill knows from Gossip Girl, tucked inside Grand Central (~10-min walk east from Rockefeller Center). Smart-casual dress (no T-shirts, baseball hats, or athletic wear).","l":"Enter via 15 Vanderbilt Ave on the west side of Grand Central.","h":"<b>Daily:</b> 12:00 PM–2:00 AM. Walk-ins welcome when space allows.","q":"The Campbell 15 Vanderbilt Ave New York"},{"id":"beast-and-butterflies","k":"Evening · Indoor Glass Lounge","img":"d4_beast","n":"Beast & Butterflies (M Social)","s":"226 W 52nd St · ~7-min walk from 30 Rock","cap":"Times Square views from Beast & Butterflies.","d":"The closest evening drink to Top of the Rock. Note that the outdoor terrace is closed in winter, so you'll sit in the warm indoor glass lounge overlooking Times Square.","l":"M Social Hotel entrance on W 52nd St between Broadway & 8th Ave.","h":"Bar open daily; great after dark for Times Square views.","q":"Beast & Butterflies M Social Hotel 226 W 52nd St New York"}],"transitHtml":"<h2>Day 2 Subway Hops</h2> <p class=\"lead\">Simple F-train hops for Saturday — all on one line. (OMNY payment info is in <b>Trip Info</b>.)</p> <div class=\"block\"> <h3>1. Hotel → Freemans</h3> <p>Downtown <span class=\"line lfm\">F</span> from 23rd St to 2nd Ave (4 stops). About 20–25 min door to door.</p> <div class=\"pair land\"> <figure><figcaption>Board: 23rd St & 6th Ave, northeast corner.</figcaption></figure> <figure><figcaption>Exit: Second Avenue station, Houston St & 2nd Ave.</figcaption></figure> </div> </div> <div class=\"block\"> <h3>2. Freemans → Top of the Rock</h3> <p>Uptown <span class=\"line lfm\">F</span> from 2nd Ave (or uptown <span class=\"line lfm\">D</span> from Grand St) straight to 47–50 Sts–Rockefeller Center (~20–25 min). Walk east on 50th St toward 5th Ave.</p> <div class=\"pair land\"> <figure><figcaption>Backup: Grand St B/D entrance at Chrystie & Grand.</figcaption></figure> <figure><figcaption>Exit: 47–50 Sts–Rockefeller Ctr at 6th Ave & 49th St.</figcaption></figure> </div> </div> <div class=\"block\"> <h3>3. Midtown → Cambria Chelsea</h3> <p>Downtown <span class=\"line lfm\">F</span> from 47–50 Sts–Rockefeller Center back to 23rd St (~15–20 min), then 5-min walk north to W 28th St.</p> </div>","chapterTitle":"Above the City","chapterSub":"Downtown brunch, cobblestone wandering, and sunset from the 70th floor.","featuredIds":["top-of-the-rock","freemans"],"reservedIds":["top-of-the-rock"],"chapterPoetic":"Hidden alleyways. Cobblestone streets. Little discoveries. And a golden sunset sixty-seven floors above Manhattan."},"day3":{"id":"day3","num":3,"short":"Dec 27","date":"Sunday, Dec 27, 2026","title":"Sunday, <em>Dec 27</em> · Road Trip Day","subtitle":"Pick a distance, pick a direction, and see what's worth the drive.","kicker":"NYC · Day 3 of 6 · Thomas & Jill","theme":"nyc","hero":"d3_hero","heroAlt":"George Washington Bridge over the Hudson River","sunrise":"7:19 AM","sunset":"4:35 PM","chips":["🚗 National pickup 9:30 AM","⏰ Counter closes Sun 8 PM"],"routes":{"close-north":{"tag":"Close · North","short":"Sleepy Hollow","title":"Sleepy Hollow & Hudson Valley","img":"d3_hh","drive":"~45 min to Sleepy Hollow · up to ~2 hrs if you continue to Poughkeepsie or Hyde Park","best":"you want spooky Legend of Sleepy Hollow history, a pretty river town, and an easy drive home.","kv":[["Route","Henry Hudson Pkwy / Saw Mill River Pkwy or Route 9 north along the Hudson."],["Daylight","Outdoor stops close around 4:30 PM, just before the 4:35 PM sunset."]],"ret":["ok","✓ Easy to be back before the 8 PM Sunday close."],"stops":[{"id":"shcem","k":"Open today","n":"Sleepy Hollow Cemetery","img":"d3_shcem","s":"540 N Broadway · Washington Irving's grave","d":"A rambling, hilly Victorian cemetery where Washington Irving is buried. You can walk or drive the grounds. Pick up a free map at the office.","l":"The Irving family plot on a rise, with Irving's simple headstone.","h":"Open 8:30 AM–4:30 PM (weekends). All cars and visitors must be out by 4:30.","cap":"Sleepy Hollow Cemetery, with the William Rockefeller mausoleum in the distance.","q":"Sleepy Hollow Cemetery 540 N Broadway Sleepy Hollow NY"},{"id":"hh","k":"Inside the cemetery","n":"Headless Horseman Bridge","img":"d3_hh","s":"Old stone bridge just inside the south gate","d":"The bridge over the Pocantico River from Irving's story, where Ichabod Crane meets the Headless Horseman. It's just inside the cemetery's south gate on Route 9.","l":"The stone parapet along the sidewalk and the river below.","h":"Same hours as the cemetery: 8:30 AM–4:30 PM.","cap":"The Route 9 bridge over the Pocantico, known as the Headless Horseman Bridge.","q":"Headless Horseman Bridge Sleepy Hollow NY"},{"id":"olddutch","k":"Open today","n":"Old Dutch Church & Burying Ground","img":"d3_olddutch","s":"Corner of Route 9 & Sleepy Hollow Rd","d":"One of the oldest churches in New York, built around 1685. The burying ground around it is full of old Dutch and Revolutionary-era stones and inspired Irving's story.","l":"The fieldstone church with its stepped gable and small bell tower, and the old milestone by the road.","h":"Burying ground open until 4:30 PM. No parking on site; limited parking is inside Sleepy Hollow Cemetery next door.","cap":"Broadway (Route 9) passing the Old Dutch Church.","q":"Old Dutch Church of Sleepy Hollow"},{"id":"lyndhurst","k":"Final day of holiday tour","n":"Lyndhurst Mansion","img":"d3_lyndhurst","s":"635 S Broadway, Tarrytown","d":"A Gothic Revival mansion overlooking the Hudson. Dec 27 is the last day of its Holiday Classic tour, with the rooms decorated for the season.","l":"The pointed Gothic towers and turrets above the lawn.","h":"Holiday Classic Tour 10 AM–4 PM (final day). Grounds 9:30 AM–4:30 PM.","cap":"Lyndhurst Mansion in Tarrytown.","q":"Lyndhurst Mansion 635 S Broadway Tarrytown NY"},{"id":"tarrytown","k":"Stroll","n":"Tarrytown Main Street","img":"d3_tarrytown","s":"Shops and lunch, a few minutes from Lyndhurst","d":"A walkable Main Street of small shops, cafés and restaurants, good for a relaxed midday break.","l":"The Broadway & Main Street intersection in the middle of the village.","h":"Street is always open; shop hours vary.","cap":"Broadway & Main Street, Tarrytown.","q":"Main Street Tarrytown NY"},{"id":"walkway","k":"Optional · further north","n":"Walkway Over the Hudson","img":"d3_walkway","s":"Poughkeepsie · ~1 hr 50 min from National","d":"A former railroad bridge turned state park, 212 ft above the Hudson. A flat walk with big river views.","l":"The long steel truss bridge high over the river.","h":"Open 7 AM to sunset. The elevator is closed for winter, so use the ramps or stairs.","cap":"Walkway Over the Hudson, looking toward Highland.","q":"Walkway Over the Hudson Poughkeepsie NY","opt":true},{"id":"fdr","k":"Optional · further north","n":"FDR Presidential Library & Home","img":"d3_fdr","s":"Hyde Park · ~1 hr 55 min from National","d":"Franklin and Eleanor Roosevelt's home and the first presidential library, with museum exhibits.","l":"The fieldstone home, Springwood, and its columned library building nearby.","h":"Open 9 AM–5 PM.","cap":"Springwood, FDR's home in Hyde Park.","q":"Franklin D Roosevelt Presidential Library Hyde Park NY","opt":true}],"note":"<b>Closed for winter:</b> Washington Irving's Sunnyside, Philipsburg Manor and Kykuit are closed for the season."},"close-south":{"tag":"Close · South","short":"Princeton · New Hope","title":"Princeton & New Hope / Lambertville","img":"d3_princeton","drive":"~1 hr 20 min to Princeton · ~1 hr 40 min to New Hope · ~1 hr 50 min to Peddler's Village","best":"you want a Gothic college town plus a charming riverside village, with holiday lights as a bonus.","kv":[["Route","Lincoln or Holland Tunnel into New Jersey, then west toward Princeton. New Hope is about 25–30 min west of Princeton."],["Combo","Princeton in the morning, New Hope and Lambertville after lunch, Peddler's Village lights late afternoon."]],"ret":["ok","✓ Easy to be back before the 8 PM Sunday close."],"stops":[{"id":"princeton","k":"Stroll","n":"Princeton University campus","img":"d3_princeton","s":"Nassau Hall & Cannon Green","d":"Collegiate Gothic stone buildings, courtyards and lawns. An easy, pretty walk even during winter break.","l":"Nassau Hall's cupola across Cannon Green, where the buried cannon sticks out of the grass.","h":"Campus grounds are open to walk.","cap":"Cannon Green and Nassau Hall, Princeton.","q":"Nassau Hall Princeton University"},{"id":"pum","k":"Free museum","n":"Princeton University Art Museum","img":"d3_gate","s":"On campus, next to Nassau St","d":"A free museum with a broad collection, from ancient art to modern. A warm indoor stop.","l":"The FitzRandolph Gate on Nassau St, the main campus entrance.","h":"Sunday 12–5 PM. Free.","cap":"FitzRandolph Gate, the main entrance to Princeton's campus.","q":"Princeton University Art Museum"},{"id":"palmer","k":"Stroll","n":"Palmer Square","img":"d3_palmer","s":"Nassau St, across from campus","d":"Princeton's tidy town square, lined with brick shopfronts, cafés and restaurants.","l":"The brick Colonial Revival buildings around the square.","h":"Square is always open; shop hours vary.","cap":"Palmer Square, Princeton.","q":"Palmer Square Princeton NJ"},{"id":"newhope","k":"Stroll","n":"New Hope, PA","img":"d3_newhope","s":"Main St & the Delaware Canal","d":"A small artsy river town with galleries and shops. Walk Main Street and the Delaware Canal towpath.","l":"The Bucks County Playhouse, a converted mill beside the river.","h":"Town is always open; shop hours vary.","cap":"The mill dam by the Bucks County Playhouse, New Hope.","q":"New Hope PA Main Street"},{"id":"bridge","k":"Free walk","n":"Bridge walk to Lambertville, NJ","img":"d3_bridge","s":"A few minutes across the Delaware","d":"Walk across the New Hope–Lambertville Bridge on its walkway, then browse Lambertville's streets on the New Jersey side.","l":"The steel truss bridge over the Delaware River.","h":"Walkway is open any day, free.","cap":"The New Hope–Lambertville Bridge at dawn.","q":"New Hope-Lambertville Bridge"},{"id":"peddlers","k":"Holiday lights","n":"Peddler's Village","img":"d3_peddlers","s":"Lahaska, PA · ~10 min from New Hope","d":"A 42-acre village of small shops that puts up about a million holiday lights, plus a free gingerbread display in the Visitor & Event Center.","l":"Light-wrapped trees and brick paths between the shops. The lights show best after dark, around the 4:35 PM sunset.","h":"Holiday season runs Nov 20–Jan 18. Sunday shop hours 11 AM–7 PM (through Dec 30). Gingerbread display Sun 11 AM–6:30 PM.","cap":"A tree decorated with holiday lights at Peddler's Village. (Photo from a past season.)","q":"Peddler's Village Lahaska PA"}]},"medium-north":{"tag":"Medium · North","short":"New Haven · Mystic","title":"New Haven & Mystic Seaport","img":"d3_mystic","drive":"~1 hr 50 min to New Haven · ~3 hrs to Mystic","best":"you want Yale's Gothic campus, famous New Haven pizza, and a historic seaport village.","kv":[["Route","I-95 north through the Bronx and Connecticut. Mystic is about 1 hr east of New Haven."],["Timing","Leave Mystic by about 4:30 PM to make the 8 PM return."]],"ret":["tight","◐ Doable by 8 PM if you leave Mystic by about 4:30 PM. Otherwise, park overnight."],"stops":[{"id":"yale","k":"Stroll","n":"Yale University campus","img":"d3_yale","s":"New Haven · Harkness Tower & Old Campus","d":"Gothic towers, stone courtyards and iron gates. Walk Old Campus and the courtyards around Harkness Tower.","l":"Harkness Tower, the tall carved Gothic tower.","h":"Outdoor campus is open to walk.","cap":"Harkness Tower at Yale.","q":"Harkness Tower Yale New Haven"},{"id":"branford","k":"Stroll","n":"Yale courtyards","img":"d3_branford","s":"Residential college courtyards","d":"The residential colleges have quiet courtyards behind gates, many of them open to visitors during the day.","l":"Stone archways leading into grassy quads.","h":"Access varies by gate and day.","cap":"Branford Court at Yale.","q":"Branford College Yale New Haven","opt":true},{"id":"pepe","k":"Wooster St","n":"Frank Pepe Pizzeria","img":"d3_pepe","s":"157 Wooster St · coal-fired apizza since 1925","d":"The original New Haven apizza spot, known for its white clam pie. Lines can be long on weekends.","l":"The white \"Frank Pepe Pizzeria Napoletana\" sign on Wooster Street.","h":"Sunday 11 AM–10 PM.","cap":"Frank Pepe's on Wooster Street.","q":"Frank Pepe Pizzeria Napoletana 157 Wooster St New Haven"},{"id":"sallys","k":"Wooster St","n":"Sally's Apizza","img":"d3_sallys","s":"237 Wooster St · since 1938","d":"Pepe's famous rival, a few doors down the same street.","l":"The red \"Sally's\" script sign.","h":"Sunday about 10:30–11 AM to 9 PM (listings vary).","cap":"Sally's Apizza on Wooster Street.","q":"Sally's Apizza 237 Wooster St New Haven"},{"id":"mystic","k":"Open today","n":"Mystic Seaport Museum","img":"d3_mystic","s":"75 Greenmanville Ave, Mystic","d":"A recreated 19th-century seafaring village with tall ships, including the whaling ship Charles W. Morgan.","l":"Tall ships at the docks and the village street of old shops.","h":"Open 10 AM–4 PM (Dec 26–31); grounds until 5 PM.","cap":"The fishing schooner L.A. Dunton at Mystic Seaport.","q":"Mystic Seaport Museum"},{"id":"bascule","k":"Landmark","n":"Mystic River Bascule Bridge","img":"d3_bascule","s":"Downtown Mystic","d":"One of the oldest bascule (lifting) bridges still in use. Downtown Mystic's shops and streets sit right beside it.","l":"The bridge lifting up to let boats through. In winter it opens less often.","h":"Always viewable from the street.","cap":"The Mystic River Bascule Bridge opening.","q":"Mystic River Bascule Bridge"},{"id":"mistick","k":"Shops","n":"Olde Mistick Village","img":"d3_mistick","s":"Coogan Blvd, Mystic · near I-95 exit 90","d":"A village-style outdoor shopping area with small shops around a pond.","l":"The red caboose on display by the village.","h":"Shop hours vary.","cap":"The caboose beside Olde Mistick Village, December 2025.","q":"Olde Mistick Village Mystic CT"}]},"medium-south":{"tag":"Medium · South","short":"Philadelphia","title":"Philadelphia","img":"d3_independence","drive":"~2 hrs each way","best":"you want big American history, a spooky old prison, and a classic food market in one walkable day.","kv":[["Route","NJ Turnpike south to Philadelphia."],["Getting around","Park once downtown or near Eastern State, and walk or take short rides between sights."]],"ret":["ok","✓ Comfortable to be back before the 8 PM Sunday close."],"stops":[{"id":"liberty","k":"Open today","n":"Liberty Bell Center","img":"d3_libertybell","s":"526 Market St","d":"Home of the Liberty Bell, with Independence Hall framed in the window behind it.","l":"The glass front of the center, with the bell and Independence Hall lined up behind it.","h":"Open 9 AM–5 PM. Free.","cap":"The Liberty Bell Center, with the bell and Independence Hall visible through the glass.","q":"Liberty Bell Center Philadelphia"},{"id":"indep","k":"Open house","n":"Independence Hall","img":"d3_independence","s":"520 Chestnut St","d":"Where the Declaration of Independence and the Constitution were debated and adopted.","l":"The red-brick Georgian building with its white clock tower and steeple.","h":"Free no-ticket open house 9 AM–5 PM, starting Dec 26.","cap":"Independence Hall, Philadelphia.","q":"Independence Hall Philadelphia"},{"id":"eastern","k":"Standout","n":"Eastern State Penitentiary","img":"d3_eastern","s":"2027 Fairmount Ave","d":"A huge, crumbling Gothic prison from 1829, once the most famous prison in the world. Atmospheric and a little spooky.","l":"The castle-like stone walls and towers along Fairmount Ave.","h":"Open 10 AM–5 PM.","cap":"The stone entrance and walls of Eastern State Penitentiary.","q":"Eastern State Penitentiary Philadelphia"},{"id":"rocky","k":"Photo stop","n":"Rocky Steps & Philadelphia Museum of Art","img":"d3_rocky","s":"2600 Benjamin Franklin Pkwy","d":"The famous steps from Rocky, with the Rocky statue at the bottom and the museum at the top.","l":"The Rocky statue at the foot of the steps, on the right side facing the museum.","h":"Steps are outdoors and always open.","cap":"The Rocky Steps and the Philadelphia Museum of Art.","q":"Rocky Statue Philadelphia Museum of Art"},{"id":"reading","k":"Market","n":"Reading Terminal Market","img":"d3_reading","s":"1136 Arch St","d":"A historic indoor market under the old train shed, packed with stalls.","l":"The big arched train-shed roof over the market.","h":"Open 8 AM–6 PM. Pennsylvania Dutch stalls are closed on Sundays.","cap":"Reading Terminal Market.","q":"Reading Terminal Market Philadelphia"}]},"far-north":{"tag":"Far · North","short":"Newport, RI","title":"Newport, Rhode Island","img":"d3_breakers","drive":"~3.5–4 hrs each way","best":"you want Gilded Age mansions and an oceanfront cliff walk, and don't mind a long day or keeping the car overnight.","kv":[["Route","I-95 north through Connecticut, then RI-138 east over the Newport Pell Bridge."],["Timing","Round trip is about 7.5–8 hrs of driving, so an 8 PM return is very tight."]],"ret":["over","⚠ Best with overnight parking Sunday night. See Car & Parking."],"stops":[{"id":"breakers","k":"Holiday tour","n":"The Breakers","img":"d3_breakers","s":"44 Ochre Point Ave","d":"The Vanderbilt family's 70-room summer cottage, the grandest of the Newport mansions, decorated for Holidays at the Newport Mansions.","l":"The huge Italian Renaissance palace facing the ocean.","h":"Sunday 9 AM–3 PM.","cap":"The Breakers, Newport.","q":"The Breakers 44 Ochre Point Ave Newport RI"},{"id":"marble","k":"Holiday tour","n":"Marble House","img":"d3_marble","s":"596 Bellevue Ave","d":"A white marble mansion modeled on a Greek temple, also decorated for the holidays.","l":"The row of tall columns across the front.","h":"Sunday 9 AM–5 PM.","cap":"Marble House, Newport.","q":"Marble House Newport RI"},{"id":"cliffwalk","k":"Ocean walk","n":"Cliff Walk","img":"d3_cliffwalk","s":"Starts near The Breakers","d":"A 3.5-mile path along the cliffs, with the Atlantic on one side and the back lawns of the mansions on the other.","l":"Cliff edges, ocean views, and the backs of the mansions.","h":"Open; one damaged section has a minor detour. Dress warmly, it gets windy.","cap":"The Cliff Walk along Newport's rocky shore.","q":"Cliff Walk Newport RI"},{"id":"thames","k":"Harbor stroll","n":"Bowen's Wharf & Thames Street","img":"d3_thames","s":"Downtown waterfront","d":"Newport's harborfront wharves and the old shopping street just uphill.","l":"Shops and restaurants along the wharf, and boats in the harbor.","h":"Shops vary; waterfront is always open.","cap":"Shopping on Thames Street, Newport.","q":"Bowen's Wharf Newport RI"}]},"far-south":{"tag":"Far · South","short":"Washington, DC","title":"Washington, DC","img":"d3_lincoln","drive":"~4.5–5 hrs each way","best":"you want the monuments and free Smithsonian museums, and you're happy to keep the car overnight.","kv":[["Route","NJ Turnpike south, Delaware Memorial Bridge, then I-95 through Baltimore."],["Timing","About 9–10 hrs of driving round trip. Plan to park overnight, or pick a closer route."]],"ret":["over","⚠ Best with overnight parking Sunday night. See Car & Parking."],"stops":[{"id":"lincoln","k":"Open 24/7","n":"Lincoln Memorial","img":"d3_lincoln","s":"West end of the National Mall","d":"The marble temple with the seated Lincoln statue, looking out over the Reflecting Pool.","l":"The 36 columns and the big seated statue inside.","h":"Open 24 hours. Beautiful lit up at dusk.","cap":"The Lincoln Memorial.","q":"Lincoln Memorial Washington DC"},{"id":"wwii","k":"Open 24/7","n":"National World War II Memorial","img":"d3_wwii","s":"Between the Lincoln Memorial and Washington Monument","d":"A ring of pillars and arches around a fountain, with the Rainbow Pool in the middle.","l":"The Atlantic and Pacific arches at each end.","h":"Open 24 hours. Lit at night.","cap":"The National World War II Memorial.","q":"National World War II Memorial"},{"id":"monument","k":"Open 24/7 outside","n":"Washington Monument","img":"d3_monument","s":"Center of the National Mall","d":"The 555-foot obelisk at the heart of the Mall.","l":"The color change in the stone about a third of the way up, where construction paused.","h":"Grounds open 24 hours. Going inside needs timed tickets.","cap":"The Washington Monument.","q":"Washington Monument"},{"id":"nmnh","k":"Free museum","n":"Smithsonian National Museum of Natural History","img":"d3_nmnh","s":"10th St & Constitution Ave NW","d":"Dinosaurs, the Hope Diamond, an ocean hall and a giant elephant in the rotunda.","l":"The domed stone building on the north side of the Mall.","h":"Open 10 AM–5:30 PM. Free.","cap":"National Museum of Natural History.","q":"National Museum of Natural History Washington DC"},{"id":"georgetown","k":"Neighborhood","n":"Georgetown","img":"d3_georgetown","s":"M Street NW & the C&O Canal","d":"A historic neighborhood of brick sidewalks, old row houses and shops, with the old C&O Canal running through it.","l":"Cobblestone streets, brick row houses and the canal towpath.","h":"Neighborhood is always open; shop hours vary.","cap":"M Street NW, Georgetown.","q":"Georgetown M Street NW Washington DC"}]}},"carHtml":"<h2>Car & Parking</h2> <p class=\"lead\">Getting to National, the return rules, and where to park if you keep the car Sunday night.</p> <div class=\"block\"> <h3>Hotel → National, 313 W 56th St</h3> <p><b>Easiest: uptown <span class=\"line l1\">1</span> train.</b> About 15–20 min door to door.</p> <ol class=\"steps\"> <li>From Cambria Chelsea (123 W 28th St), walk about 2 minutes west to <b>7th Ave & W 28th St</b>. Use the stairs on the <b>east side</b> of 7th Ave (the uptown side).</li> <li>Take the uptown <span class=\"line l1\">1</span> 4 stops to <b>59th St–Columbus Circle</b>.</li> <li>Exit toward <b>8th Ave & W 57th–58th St</b>, walk south on 8th Ave to 56th St and turn right (west). National is at 313 W 56th St, between 8th and 9th Ave. About a 5-minute walk.</li> </ol> <p><b>Backup: <span class=\"line lce\">C</span>/<span class=\"line lce\">E</span>.</b> Walk about 8–10 minutes to <b>23rd St & 8th Ave</b>, take the uptown C or E to <b>50th St</b>, then walk north on 8th Ave to 56th St and west to 313 W 56th. About 25 min door to door. A cab or Uber is about 15–25 min, depending on traffic.</p> <div class=\"pair\"> <figure><figcaption>Board: 28th St <span class=\"line l1\">1</span> station entrance on 7th Ave, with the green globe.</figcaption></figure> <figure><figcaption>Get off: 59th St–Columbus Circle station entrance stair.</figcaption></figure> </div> <div class=\"pair land\"> <figure><figcaption>Backup board: 23 St <span class=\"line lce\">C</span>/<span class=\"line lce\">E</span> entrance on 8th Ave.</figcaption></figure> <figure><figcaption>Backup get off: 50th St station entrance (inside Worldwide Plaza on 8th Ave).</figcaption></figure> </div> <div class=\"btnrow\"><a class=\"btn\" target=\"_blank\" rel=\"noopener\" href=\"https://www.google.com/maps/dir/?api=1&origin=Cambria+Hotel+New+York+Chelsea+123+W+28th+St+New+York&destination=National+Car+Rental+313+W+56th+St+New+York&travelmode=transit\">Directions in Google Maps</a></div> </div> <div class=\"block\"> <h3>National return rules</h3> <ul class=\"steps\"> <li><b>Sunday:</b> the counter closes at <b>8:00 PM</b>, and this branch has <b>no after-hours drop-off</b>. Be back by 8 PM, or keep the car overnight.</li> <li><b>Monday:</b> open 7:30 AM–6:00 PM. The reservation runs through 9:30 AM Mon.</li> <li>Hours from National's location listing: Sun 9:30 AM–8:00 PM; Mon 7:30 AM–6:00 PM.</li> </ul> <div class=\"btnrow\"><a class=\"btn alt\" href=\"tel:+16466923999\">Call National (646) 692-3999</a><a class=\"btn alt\" target=\"_blank\" rel=\"noopener\" href=\"https://www.google.com/maps/search/?api=1&query=National+Car+Rental+313+W+56th+St+New+York+NY+10019\">National on map</a></div> </div> <h2 style=\"margin-top:24px\">Overnight parking</h2> <p class=\"lead\">Only needed if you keep the car Sunday night. Prices are typical averages, not live quotes, so check the live rate for Dec 27.</p> <div class=\"park best\"> <div class=\"ph\"> <span class=\"badge b-booked\">Smartest move</span> <h3>Park near National · 330 W 56th St area</h3> <div class=\"price\">$30–$49 <small>typical SpotHero average, overnight</small></div> <p style=\"margin-top:6px\">Park Sunday night, then take the subway 10–15 minutes back to Chelsea. Monday morning, walk over to 313 W 56th St and return the car before 9:30 AM. You skip crosstown Midtown traffic with the car.</p> <div class=\"btnrow\"><a class=\"btn\" target=\"_blank\" rel=\"noopener\" href=\"https://spothero.com/destination/nyc/330-west-56th-street-parking\">SpotHero · W 56th St garages</a></div> </div> </div> <div class=\"park\"> <div class=\"ph\"> <span class=\"badge b-opt\">Right by the hotel</span> <h3>Near Cambria Chelsea · 123 W 28th St</h3> <div class=\"price\">$44–$60 <small>typical SpotHero average nearby, overnight</small></div> <p style=\"margin-top:6px\">The hotel lists self-parking at <b>$62/day</b>. Handy if you want the car at the door, but Monday morning means driving the car back up to 56th St through Midtown traffic.</p> <div class=\"btnrow\"><a class=\"btn\" target=\"_blank\" rel=\"noopener\" href=\"https://spothero.com/destination/nyc/141-west-28th-street-parking\">SpotHero · W 28th St garages</a></div> </div> </div>","chapterTitle":"Beyond Manhattan","chapterSub":"Pick a distance, pick a direction, and follow whichever road calls to us.","featuredIds":[],"reservedIds":[],"chapterPoetic":"Keys in hand and no schedule at all—pick a direction over morning coffee and let curiosity lead the way."},"day4":{"id":"day4","num":4,"short":"Dec 28","date":"Monday, Dec 28, 2026","title":"Monday, <em>Dec 28</em> · Pick Your Area","subtitle":"Four distinct New York neighborhoods — wander wherever the mood takes us.","kicker":"NYC · Day 4 of 6 · Thomas & Jill","theme":"nyc","hero":"d4_hero","heroAlt":"Brooklyn Bridge looking toward Lower Manhattan","sunrise":"7:19 AM","sunset":"4:36 PM","chips":["🗺️ 4 Neighborhoods"],"areas":[{"id":"brooklyn","tab":"Brooklyn Bridge & DUMBO","sub":"Waterfront & Skyline","img":"d4_pebble","tag":"Waterfront & Skyline","title":"Brooklyn Bridge & DUMBO","best":"taking the subway straight to DUMBO for cobblestone streets and waterfront views, then walking the Brooklyn Bridge back toward Manhattan with the skyline right in front of you.","pace":"Easy half-day or a full relaxed day. Mostly flat walking in DUMBO, with stairs up to the bridge walkway on the Brooklyn side.","transit":{"title":"Getting to DUMBO first from Cambria Chelsea","lines":"About 25–30 min door to door · walk the bridge back into Manhattan","steps":["Walk ~5 minutes north to <b>34 St–Herald Sq</b> (6th Ave & W 34th St) and take the downtown <span class='line lbdfm'>F</span> 6 stops straight to <b>York St</b> right in DUMBO. (Or walk ~6 minutes to <b>34 St–Penn Station</b> for the downtown <span class='line lace'>A</span><span class='line lace'>C</span> to <b>High St–Brooklyn Bridge</b>, or take the downtown <span class='line lnrw'>R</span> from <b>28 St</b> to <b>Jay St–MetroTech</b>.)","Enjoy DUMBO first—Washington Street's Manhattan Bridge view, Pebble Beach, Jane's Carousel, the Brooklyn Heights Promenade, and coffee or lunch along the waterfront.","When you're ready for the bridge walk, head to the Brooklyn pedestrian entrance at <b>Washington St & Prospect St</b> (stairs up to the elevated wooden walkway).","Walk the Brooklyn Bridge <b>from Brooklyn toward Manhattan</b> (about 30–40 minutes at an easy pace) so the entire Lower Manhattan skyline and One World Trade Center stay right in front of you the whole way. You'll finish at <b>City Hall Park</b>, steps from the uptown <span class='line lnrw'>R</span><span class='line lnrw'>W</span> at <b>City Hall</b> straight back to 28 St."],"imgs":[],"map":"https://www.google.com/maps/dir/?api=1&origin=Cambria+Hotel+New+York+Chelsea+123+W+28th+St+New+York&destination=York+St+Subway+Station+DUMBO+Brooklyn+NY&travelmode=transit"}},{"id":"downtown","tab":"SoHo, Nolita & Lower Manhattan","sub":"Classic Downtown & Harbor","img":"d4_soho","tag":"Classic Downtown & Harbor","title":"SoHo, Nolita & Lower Manhattan","best":"cast-iron streets, a slow wander through Little Italy and Chinatown, the Oculus, and a free harbor ride on the Staten Island Ferry.","pace":"Relaxed full day if you add the ferry. All walkable once you're downtown.","transit":{"title":"Getting there from Cambria Chelsea","lines":"About 15–20 min door to door","steps":["Walk about 3 minutes east on W 28th St to <b>Broadway</b>. Use the <span class='line lnrw'>R</span><span class='line lnrw'>W</span> entrance on the east side of Broadway.","Take the downtown <span class='line lnrw'>R</span> (or <span class='line lnrw'>W</span> on weekdays) 3 stops to <b>Prince St</b> for SoHo and Nolita.","For Lower Manhattan later, continue downtown on the R to <b>Cortlandt St</b> (Oculus & 9/11 Memorial) or <b>Whitehall St</b> (Staten Island Ferry)."],"imgs":[],"map":"https://www.google.com/maps/dir/?api=1&origin=Cambria+Hotel+New+York+Chelsea+123+W+28th+St+New+York&destination=Prince+St+Station+Broadway+New+York&travelmode=transit"}},{"id":"uptown","tab":"Central Park, UES & Roosevelt Island","sub":"Skyline & Uptown","img":"d4_bethesda","tag":"Skyline & Uptown","title":"Central Park, UES & Roosevelt Island","best":"the Roosevelt Island Tram over the East River and a quiet winter loop through Central Park's bridges and terraces.","pace":"Relaxed full day. Dress warmly; the park and the island are breezy in late December.","transit":{"title":"Getting there from Cambria Chelsea","lines":"About 25–30 min door to door","steps":["Walk about 10 minutes east on W 28th St, crossing 6th, 5th, Madison and Park, to <b>Park Ave South & E 28th St</b>.","Take the uptown <span class='line l6'>6</span> 5 stops to <b>59th St</b>.","Walk 3 blocks east on E 60th St to <b>Second Ave</b>. The tram station is on the north side of E 60th St at Second Ave.","Coming back, the <span class='line l6'>6</span> from 59th St runs downtown to 28th St, about a 10-minute walk from the hotel."],"imgs":[],"map":"https://www.google.com/maps/dir/?api=1&origin=Cambria+Hotel+New+York+Chelsea+123+W+28th+St+New+York&destination=Roosevelt+Island+Tramway+E+60th+St+and+2nd+Ave+New+York&travelmode=transit"}},{"id":"midtown","tab":"Grand Central & East Midtown","sub":"Cozy Indoor · Cold-Weather Pick","img":"d4_gct","tag":"Cozy Indoor · Cold-Weather Pick","title":"Grand Central & East Midtown","best":"a cold or wet day: grand indoor halls, the library lions, Art Deco details, and classic bars for an evening drink.","pace":"Easygoing day, mostly indoors, with short walks between stops.","transit":{"title":"Getting there from Cambria Chelsea","lines":"About 20 min door to door","steps":["Walk about 10 minutes east on W 28th St to <b>Park Ave South & E 28th St</b>.","Take the uptown <span class='line l6'>6</span> 3 stops to <b>Grand Central–42 St</b>.","Follow signs up to the Main Concourse. The NY Public Library is a 5-minute walk west on 42nd St, and the Chrysler Building is one block east on Lexington Ave."],"imgs":[],"map":"https://www.google.com/maps/dir/?api=1&origin=Cambria+Hotel+New+York+Chelsea+123+W+28th+St+New+York&destination=Grand+Central+Terminal+New+York&travelmode=transit"}}],"stops":{"brooklyn":[{"grp":"Sights"},{"id":"washington-street-dumbo","k":"Sight","img":"d4_wash","n":"Washington Street photo view","s":"DUMBO · Manhattan Bridge framed by brick","cap":"Washington Street in DUMBO, looking toward the Manhattan Bridge.","d":"The classic DUMBO photo spot. Stand in the middle of the cobblestone street (watch for cars) and look north: the Manhattan Bridge sits perfectly between the red-brick warehouse buildings.","l":"The Manhattan Bridge framed between two red-brick buildings, with the Empire State Building visible through the bridge arch on a clear day.","h":"Public street, always open.","q":"Washington Street and Water Street DUMBO Brooklyn"},{"id":"pebble-beach-main-street-park","k":"Sight","img":"d4_pebble","n":"Pebble Beach · Main Street Park","s":"Brooklyn Bridge Park waterfront","cap":"The Brooklyn Bridge from the Main Street / Pebble Beach side of the park.","d":"A small rocky beach and lawn right under the Manhattan Bridge, with a wide view of the Brooklyn Bridge and Lower Manhattan across the East River. A lovely spot to linger before walking the bridge back into Manhattan.","l":"The rocky shoreline with Jane's Carousel (glass box) and the Empire Stores brick warehouses just behind.","h":"Brooklyn Bridge Park is open 6 AM–1 AM daily.","q":"Pebble Beach Main Street Park Brooklyn Bridge Park"},{"id":"time-out-market-new-york","k":"Sight","img":"d4_timeout","n":"Time Out Market New York","s":"Empire Stores, 55 Water St · food hall & rooftop","cap":"The Time Out Market entrance in the Empire Stores warehouses on Water Street.","d":"A food hall inside the restored Empire Stores warehouses, with a free rooftop terrace that looks out on the Manhattan Bridge, the Brooklyn Bridge and the skyline. Good for a warm-up break.","l":"The big EMPIRE STORES letters on the black warehouse wall, and the TIME OUT MARKET sign at the entrance.","h":"Sunday–Thursday 8 AM–10 PM (Friday–Saturday until 11 PM). Rooftop access can close in bad weather.","q":"Time Out Market New York 55 Water St Brooklyn"},{"id":"brooklyn-heights-promenade","k":"Sight","img":"d4_prom","n":"Brooklyn Heights Promenade","s":"About a 15-minute walk south of DUMBO","cap":"The promenade railing above the Brooklyn-Queens Expressway, facing Lower Manhattan.","d":"A raised walkway along the edge of Brooklyn Heights with benches facing the Manhattan skyline, the Brooklyn Bridge and the harbor. Walk south from DUMBO along the waterfront, then up to Montague St.","l":"The iron railing and benches looking straight across to the Lower Manhattan skyline.","h":"Open daily, roughly dawn to midnight.","q":"Brooklyn Heights Promenade Brooklyn"},{"id":"brooklyn-bridge","k":"Sight","img":"d4_bb_walk","n":"Brooklyn Bridge Walk (DUMBO → Manhattan)","s":"Brooklyn side (Washington St & Prospect St) → City Hall Park · Skyline ahead the whole way","cap":"The elevated wooden pedestrian walkway heading toward the Lower Manhattan skyline.","d":"After exploring DUMBO, climb the pedestrian stairs at Washington St & Prospect St on the Brooklyn side and walk back toward Manhattan. Walking this direction keeps the entire Lower Manhattan skyline and One World Trade Center directly in front of you for the entire 30–40 minute crossing—finishing at City Hall Park right next to the R/W subway back to Chelsea.","l":"The Brooklyn pedestrian stairs at Washington St & Prospect St, the two Gothic stone towers, and Lower Manhattan rising ahead of you.","h":"Open 24 hours, every day. Sunrise is about 7:19 AM, when the bridge is quietest.","q":"Brooklyn Bridge Pedestrian Entrance Washington Street and Prospect Street Brooklyn NY"},{"grp":"Meal Options"},{"id":"butler-dumbo","k":"Breakfast","img":"d4_timeout","n":"Butler · DUMBO","s":"40 Water St, corner of Dock St · coffee & pastries","cap":"Water Street in DUMBO, outside the Empire Stores warehouses near Butler.","d":"A bright neighborhood coffee shop a block from the Washington Street view. Easy first stop right after stepping off the subway in DUMBO.","l":"The corner of Water St and Dock St, just west of the Empire Stores buildings.","h":"Weekdays 6:30 AM–6 PM.","q":"Butler 40 Water St Brooklyn"},{"id":"julianas-pizza","k":"Lunch","img":"d4_juliana","n":"Juliana's Pizza","s":"19 Old Fulton St · coal-oven pizza","cap":"Juliana's storefront on Old Fulton Street, under the Brooklyn Bridge.","d":"Coal-oven pizza from Patsy Grimaldi, right by the Brooklyn side of the bridge. Expect a wait at peak lunch; arrive close to opening.","l":"The white JULIANA'S sign with script lettering and the red awning and red railing out front.","h":"Daily 11:30 AM–3:15 PM and 4–9 PM. It closes 3:15–4 PM to stoke the oven.","q":"Juliana's Pizza 19 Old Fulton St Brooklyn"},{"id":"grimaldis-dumbo","k":"Lunch","img":"d4_grimaldi","n":"Grimaldi's Pizzeria","s":"1 Front St · coal-fired pizza under the bridge","cap":"The historic stone building at 1 Front Street, home of Grimaldi's.","d":"The other famous coal-oven pizzeria in DUMBO, in an old stone building directly beneath the Brooklyn Bridge. A good backup if Juliana's line is long.","l":"The light stone building with arched windows and the GRIMALDI'S PIZZERIA sign, right under the bridge approach.","h":"Monday 11 AM–10 PM.","q":"Grimaldi's Pizzeria 1 Front St Brooklyn"},{"id":"westville-dumbo","k":"Meal · Dinner · Casual","img":"d4_wash","n":"Westville Dumbo","s":"81 Washington St · Relaxed neighborhood American dinner","cap":"Washington Street in DUMBO, right outside Westville Dumbo.","d":"Laid-back, zero-dress-code neighborhood spot right on iconic Washington Street. Known for comfort-food classics (burgers, grilled chicken, sandwiches, mac & cheese) plus fresh seasonal sides and craft cocktails.","l":"Right on cobblestone Washington Street between York and Front Sts, steps from the Manhattan Bridge photo spot.","h":"<b>Mon:</b> 11:30 AM–10:00 PM. Walk-ins welcome · <a href='tel:+17186185699'>(718) 618-5699</a>","q":"Westville Dumbo 81 Washington St Brooklyn NY 11201"}],"downtown":[{"grp":"Sights"},{"id":"soho-cast-iron-district","k":"Sight","img":"d4_soho","n":"SoHo Cast-Iron Historic District","s":"Greene, Mercer & Broome Streets","cap":"Cast-iron facades on Greene Street at Crosby Street.","d":"SoHo has the largest collection of cast-iron buildings in the world. Walk slowly along Greene and Mercer Streets between Houston and Canal and look up at the columns, arches and painted iron fronts.","l":"Ornate painted iron columns and tall arched windows, plus the cobblestone streets.","h":"Public streets, always open. Shops generally open late morning.","q":"Greene Street SoHo New York"},{"id":"little-italy-chinatown","k":"Sight","img":"d4_littleitaly","n":"Little Italy & Chinatown stroll","s":"Mulberry St, then Mott, Pell & Canal","cap":"Mulberry Street in Little Italy, with café awnings and string lights.","d":"From Nolita, walk south on Mulberry Street through Little Italy, then cross Canal Street into Chinatown for Mott Street and the small streets around Columbus Park. Lots of small shops and bakeries.","l":"Little Italy: Italian flags and sidewalk cafés on Mulberry. Chinatown: red-and-gold signs and the green Elizabeth St / Danny Chen Way signs.","h":"Public streets, always open.","q":"Mulberry Street Little Italy New York"},{"id":"the-oculus","k":"Sight","img":"d4_oculus","n":"The Oculus","s":"World Trade Center Transportation Hub","cap":"Inside the Oculus, under the white ribbed ceiling.","d":"Santiago Calatrava's white, winged transit hall. Step inside to see the soaring ribs and the skylight down the spine of the roof. It's also the indoor route to the 9/11 Memorial.","l":"The white wings rising over the plaza, like a bird taking flight.","h":"Shops inside Monday–Friday 9 AM–7 PM. The transit hall opens earlier for commuters.","q":"The Oculus World Trade Center Transportation Hub"},{"id":"911-memorial-plazas","k":"Sight","img":"d4_memorial","n":"9/11 Memorial plazas","s":"Free · no ticket needed for the plaza","cap":"The South Pool memorial, seen from above.","d":"Two square reflecting pools set in the footprints of the Twin Towers, with the names of the victims around the edges and oak trees across the plaza. A quiet, respectful visit.","l":"The two huge square pools with waterfalls dropping into a center void, and One World Trade Center beside them.","h":"Memorial plaza open daily 8 AM–8 PM, free. (The museum underneath needs a timed ticket.)","q":"National September 11 Memorial Museum New York"},{"id":"staten-island-ferry","k":"Sight","img":"d4_siferry","n":"Staten Island Ferry","s":"Free · 25-minute ride each way · Statue of Liberty views","cap":"The orange Staten Island Ferry on the harbor, with the Statue of Liberty behind.","d":"A free ride across the harbor and back. Sit on the right side leaving Manhattan for the best Statue of Liberty views. Stay on board at Staten Island and ride straight back, about an hour round trip.","l":"Whitehall Terminal at the south end of Whitehall St, with the big glass front and FERRY signs.","h":"Runs 24 hours, every day, free. Weekday boats leave about every 15–30 minutes.","q":"Staten Island Ferry Whitehall Terminal New York"},{"grp":"Meal Options"},{"id":"balthazar-bakery","k":"Breakfast","img":"d4_balthazar","n":"Balthazar Bakery","s":"80 Spring St, SoHo · bakery & coffee","cap":"Balthazar's red awnings on Spring Street.","d":"A classic SoHo bakery for coffee and pastries to start the day, right in the cast-iron district.","l":"The bright red awnings lettered BALTHAZAR on Spring Street between Broadway and Crosby.","h":"Monday–Sunday 7 AM–7 PM.","q":"Balthazar Bakery 80 Spring St New York"},{"id":"ferrara-bakery","k":"Breakfast","img":"d4_ferrara","n":"Ferrara Bakery & Café","s":"195 Grand St, Little Italy · since 1892","cap":"Ferrara's tall vertical sign on Grand Street.","d":"Little Italy's historic pastry shop and café, with a long pastry case and espresso. A cozy stop on the Little Italy stroll.","l":"The tall vertical FERRARA BAKERY sign on Grand Street between Mulberry and Mott.","h":"Monday about 9 AM–10 PM (listed hours).","q":"Ferrara Bakery Cafe 195 Grand St New York"},{"id":"lombardis-pizza","k":"Lunch","img":"d4_lombardis","n":"Lombardi's Pizza","s":"32 Spring St, Nolita · cash only","cap":"Lombardi's red awning at Spring & Mott.","d":"On your saved list: America's first pizzeria, coal-oven pies since 1905. <b>Cash only, so bring cash.</b>","l":"The red awning lettered Lombardi's at the corner of Spring and Mott Streets.","h":"Sunday–Thursday 11:30 AM–10 PM (restaurant's own site). Cash only.","q":"Lombardi's Pizza 32 Spring St New York"},{"id":"freemans","k":"Dinner","img":"d4_freemans","n":"Freemans","s":"2 Freeman Alley, Lower East Side · rustic tavern","cap":"The painted heart on the wall of Freeman Alley, the way in to Freemans.","d":"A cozy, candlelit tavern at the end of a graffiti-covered alley off Rivington Street. Walk-ins are welcome; reservations open on Resy.","l":"The narrow alley off Rivington between the Bowery and Chrystie, covered in street art, including the big painted heart.","h":"Monday dinner 5–10 PM (lunch Monday 11 AM–3:30 PM).","q":"Freemans 2 Freeman Alley New York"},{"id":"katzs-delicatessen","k":"Dinner","img":"d4_katz","n":"Katz's Delicatessen","s":"205 E Houston St at Ludlow · since 1888","cap":"Katz's neon signs on the corner of Houston and Ludlow.","d":"The classic New York deli, loud and lively, with ticket-counter ordering. Take the ticket they hand you at the door and don't lose it.","l":"The big red KATZ'S DELICATESSEN neon sign and the THAT'S ALL! sign on the corner.","h":"Monday–Thursday 8 AM–11 PM.","q":"Katz's Delicatessen 205 E Houston St New York"}],"uptown":[{"grp":"Sights"},{"id":"roosevelt-island-tram","k":"Sight","img":"d4_tram","n":"Roosevelt Island Tram","s":"E 60th St & 2nd Ave · $3 OMNY tap-to-pay","cap":"The Roosevelt Island Tram station on the Manhattan side, E 60th St & 2nd Ave.","d":"A red cable car that glides over the East River to Roosevelt Island in about 4 minutes, with skyline and Queensboro Bridge views. Ride over, stroll the island, and ride back. Tap the same card or phone you'd use on the subway.","l":"The red-and-glass tram station on the north side of E 60th St, just west of Second Avenue.","h":"Monday–Thursday 6 AM–2 AM, every 7–15 minutes. $3.00 fare with OMNY.","q":"Roosevelt Island Tramway Manhattan station E 60th St 2nd Ave"},{"id":"gapstow-bridge","k":"Sight","img":"d4_gapstow","n":"Gapstow Bridge","s":"Central Park · southeast corner, near 5th Ave & 60th","cap":"Gapstow Bridge over the Pond, with the Plaza skyline behind.","d":"A small stone arch bridge over the Pond at the southeast corner of the park. Enter at Grand Army Plaza (5th Ave & 59th St) and walk a few minutes north.","l":"The low stone arch over the Pond, with the Plaza Hotel and Midtown towers behind it.","h":"Central Park is open daily 6 AM–1 AM.","q":"Gapstow Bridge Central Park"},{"id":"the-mall-central-park","k":"Sight","img":"d4_mall","n":"The Mall & Literary Walk","s":"Central Park · elm-lined promenade","cap":"The Mall, Central Park's wide elm-lined walkway.","d":"Central Park's only straight, formal walkway, lined with tall American elms and statues of writers. Beautiful and quiet in winter.","l":"The long, straight path under rows of tall elm trees, leading toward Bethesda Terrace.","h":"Central Park is open daily 6 AM–1 AM.","q":"The Mall Literary Walk Central Park"},{"id":"bethesda-terrace","k":"Sight","img":"d4_bethesda","n":"Bethesda Terrace & Arcade","s":"Central Park · center of the park at 72nd St","cap":"Bethesda Terrace and the fountain, seen from the stairs.","d":"The grand terrace at the end of the Mall, overlooking the fountain and the Lake. Walk through the Arcade underneath to see the beautiful tiled ceiling.","l":"The Angel of the Waters statue in the fountain, and the Arcade's ceiling of patterned Minton tiles.","h":"Central Park is open daily 6 AM–1 AM.","q":"Bethesda Terrace Central Park"},{"id":"bow-bridge","k":"Sight","img":"d4_bow","n":"Bow Bridge","s":"Central Park · over the Lake","cap":"Bow Bridge over the Lake in winter.","d":"The elegant cast-iron bridge over the Lake, a short walk northwest of Bethesda Terrace. One of the park's prettiest views.","l":"The graceful white-painted iron arch with decorative circles along the railing.","h":"Central Park is open daily 6 AM–1 AM.","q":"Bow Bridge Central Park"},{"id":"the-met","k":"Sight","img":"d4_met","n":"The Metropolitan Museum of Art","s":"1000 5th Ave at 82nd St · Museum Mile","cap":"The Met's grand entrance on Fifth Avenue.","d":"One of the world's great museums, on the edge of Central Park. Even an hour or two is worthwhile; the Great Hall, Egyptian Temple of Dendur and rooftop garden are easy highlights.","l":"The huge stone staircase and arched entrance on Fifth Avenue, with banners out front.","h":"10 AM–5 PM (closed Wednesdays).","q":"The Metropolitan Museum of Art 1000 5th Ave New York"},{"grp":"Meal Options"},{"id":"lexington-candy-shop","k":"Breakfast","img":"d4_lexcandy","n":"Lexington Candy Shop","s":"1226 Lexington Ave at 83rd St · 1925 luncheonette","cap":"Lexington Candy Shop on the corner of Lexington Ave & 83rd St.","d":"An original New York luncheonette with a soda fountain, spinning stools, egg creams and malteds. A charming old-fashioned breakfast near the Met.","l":"The corner storefront with green awnings and the LEXINGTON CANDY SHOP lettering.","h":"Monday–Friday 7 AM–6 PM.","q":"Lexington Candy Shop 1226 Lexington Ave New York"},{"id":"jg-melon","k":"Lunch","img":"d4_melon","n":"J.G. Melon","s":"1291 3rd Ave at 74th St · cash only","cap":"J.G. Melon's green corner building at Third Ave & 74th St.","d":"A cozy Upper East Side saloon famous for its burgers. <b>Cash only, so bring cash.</b> No reservations; waits can be 30 minutes or more at peak times.","l":"The dark green corner building with white trim and the small MELON signs.","h":"Monday–Saturday 11:30 AM–3 AM. Cash only.","q":"JG Melon 1291 3rd Ave New York"},{"id":"cafe-sabarsky","k":"Dinner","img":"d4_met","n":"Café Sabarsky","s":"Neue Galerie, 1048 5th Ave at 86th St · Viennese café","cap":"The Met's Fifth Avenue entrance; Café Sabarsky is four blocks north at 86th St, on the same side of Fifth Avenue.","d":"A Viennese-style café inside the Neue Galerie, a Fifth Avenue mansion on Museum Mile. Lovely for an early dinner or coffee and cake after the park.","l":"The limestone mansion at the corner of Fifth Ave and 86th St, with the NEUE GALERIE sign.","h":"Monday 9 AM–6 PM (closed Tuesdays). Hours are shorter on Mondays, so go before 6 PM.","q":"Cafe Sabarsky Neue Galerie 1048 5th Ave New York"}],"midtown":[{"grp":"Sights"},{"id":"grand-central-terminal","k":"Sight","img":"d4_gct","n":"Grand Central Terminal · Main Concourse","s":"89 E 42nd St · free","cap":"The Main Concourse, with its turquoise ceiling and tall arched windows.","d":"Stand in the middle of the Main Concourse and look up at the celestial ceiling, then find the four-faced brass clock on top of the information booth.","l":"The turquoise ceiling painted with gold constellations, and the round opal clock above the information booth.","h":"Open to the public daily 5:15 AM–2 AM.","q":"Grand Central Terminal Main Concourse New York"},{"id":"grand-central-whispering-gallery","k":"Sight","img":"d4_whisper","n":"Whispering Gallery","s":"Grand Central · outside the Dining Concourse","cap":"The arched, tiled passage by the Dining Concourse, where the whispering gallery is.","d":"A fun trick: stand in opposite corners of the arched passage outside the Oyster Bar, face the wall, and whisper. The sound carries along the curved tiles to the other corner.","l":"The low tiled arches at the foot of the ramps down to the Dining Concourse, in front of the Oyster Bar entrance.","h":"Same as the terminal: daily 5:15 AM–2 AM.","q":"Whispering Gallery Grand Central Terminal"},{"id":"grand-central-market","k":"Sight","img":"d4_gcmarket","n":"Grand Central Market","s":"East side of the terminal, Lexington Ave passage","cap":"Grand Central Market, the food hall along the Lexington Avenue passage.","d":"A long indoor market of food counters and specialty shops. Nice for browsing and warming up, and easy to find lunch.","l":"The GRAND CENTRAL MARKET lettering over the open food counters.","h":"Individual counters vary; most open by late morning on weekdays.","q":"Grand Central Market Lexington Ave New York"},{"id":"nypl-schwarzman-building","k":"Sight","img":"d4_nypl","n":"NY Public Library · Schwarzman Building","s":"476 5th Ave at 42nd St · free","cap":"The library's Fifth Avenue facade, with the lion statues by the steps.","d":"Walk up the marble stairs between the lions, Patience and Fortitude, and head up to the beautiful Rose Main Reading Room and the McGraw Rotunda with its painted ceiling.","l":"The two marble lions flanking the front steps on Fifth Avenue.","h":"10 AM–6 PM. Last entry 15 minutes before closing.","q":"New York Public Library Stephen A Schwarzman Building"},{"id":"chrysler-building-lobby","k":"Sight","img":"d4_chrysler","n":"Chrysler Building lobby","s":"405 Lexington Ave at 42nd St · free","cap":"The Chrysler Building lobby, with red marble walls and the ceiling mural.","d":"The Morgan Library is closed on Mondays, so this is the indoor Art Deco gem for today. Step into the triangular lobby to see the red marble, elevator doors and painted ceiling. Upper floors are offices.","l":"The stainless-steel crown and spire outside; inside, deep red marble and the painted ceiling.","h":"Lobby open to the public on weekdays (Monday is fine). Free.","q":"Chrysler Building 405 Lexington Ave New York"},{"grp":"Meal Options & Nightcaps"},{"id":"grand-brasserie","k":"Lunch","img":"d4_brasserie","n":"Grand Brasserie","s":"Vanderbilt Hall, Grand Central · French brasserie","cap":"The entrance to Vanderbilt Hall, where Grand Brasserie is.","d":"A French brasserie in the grand Vanderbilt Hall on the west side of the terminal. Good for a relaxed sit-down lunch or dinner.","l":"The VANDERBILT HALL doorway on the west side of Grand Central, toward Vanderbilt Ave.","h":"Open 7 days, 7 AM–2 AM.","q":"Grand Brasserie Vanderbilt Hall Grand Central New York"},{"id":"the-campbell","k":"Drinks","img":"d4_campbell","n":"The Campbell","s":"15 Vanderbilt Ave · inside Grand Central · smart casual","cap":"Inside The Campbell, the former office of 1920s financier John W. Campbell.","d":"A cocktail bar in a grand 1920s room with a painted ceiling and stone fireplace. <b>Smart-casual dress code:</b> no T-shirts, baseball hats, shorts or athletic wear. Reservations on Resy.","l":"The entrance on the Vanderbilt Avenue side of Grand Central, near 43rd St, under a dark red awning.","h":"Daily 12 PM–2 AM (kitchen until 12 AM). Smart casual.","q":"The Campbell 15 Vanderbilt Ave New York"},{"id":"beast-and-butterflies","k":"Drinks","img":"d4_beast","n":"Beast & Butterflies","s":"M Social Hotel, 226 W 52nd St, 7th floor","cap":"Times Square at night, the view from the M Social Hotel on W 52nd St.","d":"On your saved list: a lounge above Times Square. The outdoor terrace is closed in winter, so it's the indoor glass lounge with Times Square views.","l":"The M Social Hotel entrance on W 52nd St between Broadway and 8th Ave; take the elevators to the 7th floor.","h":"Monday 12 PM–10:30 PM (listed hours). Indoor lounge in winter.","q":"Beast and Butterflies M Social Hotel 226 W 52nd St New York"}]},"chapterTitle":"A City of Possibilities","chapterSub":"Four distinct corners of New York — wander wherever the mood takes us.","featuredIds":[],"reservedIds":[],"chapterPoetic":"Four distinct corners of the city, no rush and no rules—just wherever the morning pulls us."},"day5":{"id":"day5","num":5,"short":"Dec 29","date":"Tuesday, Dec 29, 2026","title":"Happy Birthday, <em>Jill!</em> 🎂🥂✨","subtitle":"West Village · Friends Experience · Birthday Dinner & HIMYM Drinks","kicker":"NYC · Day 5 of 6 · Jill's Birthday Celebration 🎉","theme":"bday","hero":"d5_hero","heroAlt":"The Friends apartment building at 90 Bedford Street in the West Village","sunrise":"7:20 AM","sunset":"4:37 PM","chips":["Dec 29 · Jill's Birthday","West Village","The Friends Experience","Mama Mia 44SW"],"timeline":[{"time":"Morning","label":"🏠 90 Bedford St","jump":"friends-apartment"},{"time":"~1:00 PM","label":"🥞 Sunflower Brunch","jump":"sunflower-gramercy"},{"time":"3:00 PM","label":"🛋️ Friends Exp","jump":"friends-experience"},{"time":"6:00 PM","label":"🍝 Mama Mia 44SW","jump":"mama-mia-44sw"},{"time":"Night","label":"🍺 McGee's Pub","jump":"mcgees-pub"}],"plan":[{"grp":"Morning · West Village & Friends Walk"},{"id":"friends-apartment","k":"Birthday Sight · Friends","img":"d5_friendsapt","n":"Friends Apartment Exterior","s":"90 Bedford St at Grove St · the iconic corner photo","cap":"The corner building at 90 Bedford Street, with The Little Owl's burgundy awning on the ground floor.","d":"The building used for the exterior shots of Monica, Rachel, Chandler and Joey's apartment. Stand on the corner of Bedford St and Grove St for the classic photo, then look up at the corner windows. The restaurant on the ground floor is The Little Owl. This corner was saved just for Jill's birthday. 🎂","l":"The dark red awnings over the ground-floor restaurant and the curved corner of the tan brick building.","h":"Outside photo stop, any time. Early morning is quieter for photos.","q":"90 Bedford Street New York NY 10014"},{"id":"washington-square-park","k":"Sight · Morning walk","img":"d5_wsp","n":"Washington Square Park","s":"About a 10-minute walk east on Waverly Pl / 4th St","cap":"The Washington Square Arch at the north end of the park, at the foot of Fifth Avenue.","d":"A relaxed stroll under the big marble arch and around the fountain. Street musicians and chess players often set up even in winter. Walk east from Bedford St along Waverly Pl, about 10 minutes.","l":"The marble Washington Arch, and Fifth Avenue running straight north from it.","h":"NYC parks are generally open 6 AM–1 AM.","q":"Washington Square Park New York"},{"id":"magnolia-bakery","k":"Sweet Treat · Bakery","img":"d5_magnolia","n":"Magnolia Bakery · Bleecker St","s":"401 Bleecker St at W 11th St · cupcakes & banana pudding","cap":"The original Magnolia Bakery storefront at 401 Bleecker Street.","d":"The original 1996 bakery, famous from a certain scene with Carrie and Miranda on a bench outside. A fun birthday sweet stop on the way back west. From Washington Square, walk west on Waverly/Christopher and down Bleecker, about 10 minutes.","l":"The small shop with the striped awning and the Magnolia Bakery sign at Bleecker and W 11th.","h":"Sun–Thu 9:30 AM–10 PM (Fri–Sat until 11 PM). · (212) 462-2572","q":"Magnolia Bakery 401 Bleecker St New York"},{"grp":"~12:15 PM · Head to Gramercy"},{"note":"time","ic":"🚇","t":"Getting to birthday brunch","b":"Sunflower is about 2.5 miles from the West Village, too far to walk comfortably. Easy options: a taxi or rideshare (about 15–20 min), or the subway. For the subway, walk about 10 minutes east to <b>14 St–6 Av</b>, take the <span class='line ll'>L</span> 2 stops east to <b>3 Av</b>, then walk about 11 minutes north on 3rd Ave. Or see the <b>Transit</b> tab."},{"grp":"~1:00 PM · Birthday Brunch 🎂"},{"id":"sunflower-gramercy","k":"Birthday Brunch · ~1:00 PM","img":"d5_gramercy","n":"Sunflower Gramercy","s":"335 3rd Ave near E 25th St · brunch café","badge":"🎂 Birthday Brunch","cap":"Third Avenue at East 23rd Street, a couple of blocks south of Sunflower Gramercy.","d":"Jill's birthday brunch: a bright, cheerful neighborhood café with pancakes, French toast, omelettes and brunch cocktails. <b>No reservations</b>, so it's walk-in and first come, first served. Arriving right around 1 PM on a weekday is usually easier than weekend brunch. After brunch it's about a 5–10 minute walk to The Friends Experience.","l":"The Sunflower sign at 335 3rd Ave, between E 24th and E 25th St.","h":"Tue 7:00 AM–5:00 PM (Mon–Fri 7 AM–5 PM, Sat–Sun 8 AM–5 PM). · (917) 262-0804","tel":"+19172620804","q":"Sunflower Gramercy 335 3rd Ave New York NY 10010"},{"grp":"3:00 PM · The Main Event ✨"},{"id":"friends-experience","k":"Booked · 3:00 PM · Ultimate","img":"d5_friendsexp","n":"The Friends Experience","s":"130 E 23rd St at Lexington Ave · 2 Ultimate tickets","badge":"✨ Booked · Ultimate Tickets","cap":"130 East 25th Street, a Gramercy block just north of The Friends Experience at 23rd St & Lexington Ave.","d":"The One in New York City: two floors of set recreations, including Monica's living room, the fountain and the orange couch, plus real props from the show. <b>Thomas booked 2 Ultimate tickets for 3:00 PM.</b> The Ultimate package includes admission, a complete photo package (6 prints + all digital photos), a Central Perk coffee mug, one drink at the Central Perk café replica, a free coat/bag check token and 20% off the retail store.","l":"The entrance at 130 E 23rd St, on the corner of Lexington Ave and 23rd St.","h":"Usually closed Tuesdays, but <b>open Tue, Dec 29 for the holidays: 10:00 AM–8:00 PM</b> (last entry 7:00 PM). Arrive about 10 minutes early (around 2:50 PM). Coat/bag check is $3 per item without a token. No outside food or drinks (sealed water is fine). Photos are encouraged.","q":"The Friends Experience 130 E 23rd St New York NY"},{"grp":"4:30–5:30 PM · Hotel Refresh Option"},{"note":"time","ic":"🏨","t":"Optional: back to Cambria Chelsea","b":"After The Friends Experience, <b>Cambria Hotel Chelsea (123 W 28th St)</b> is an easy 15-minute walk west along 23rd/28th St, or a short taxi ride. Handy for dropping off souvenir bags and freshening up before dinner. To get to dinner, a taxi up to Hell's Kitchen takes about 15–20 minutes, or take the <span class='line lce'>C</span>/<span class='line lce'>E</span> from 23 St & 8th Ave uptown to 42 St–Port Authority (see <b>Transit</b>)."},{"grp":"6:00 PM · Birthday Dinner 🥂"},{"id":"mama-mia-44sw","k":"Birthday Dinner · 6:00 PM · Reserved","img":"d5_mamamia","n":"Mama Mia 44SW","s":"621 9th Ave near W 44th St · Hell's Kitchen Italian","badge":"🥂 Reserved · 6:00 PM","cap":"Restaurant Row on West 46th Street, one block from Mama Mia 44SW on 9th Avenue.","d":"Jill's birthday dinner: a family-owned Southern Italian restaurant in Hell's Kitchen since the 1970s, known for homemade pasta, lasagna and chicken dishes. <b>Thomas reserved a table for 6:00 PM</b> (Nov 5). Mention the birthday when you arrive. After dinner it's an easy walk up to McGee's Pub.","l":"621 9th Ave, on the east side of 9th Ave between W 43rd and W 44th St.","h":"Dinner Mon–Thu 4:00–10:30 PM. Bar happy hour Mon–Thu 4–8 PM. · (212) 315-4582","tel":"+12123154582","q":"Mama Mia 44SW 621 9th Ave New York NY 10036"},{"grp":"After Dinner · HIMYM Birthday Drinks"},{"id":"mcgees-pub","k":"Birthday Drinks · HIMYM","img":"d5_mcgees","n":"McGee's Pub","s":"240 W 55th St · the real-life MacLaren's inspiration","badge":"🍻 HIMYM Birthday Drinks","cap":"Holiday lights strung over the street near 8th Avenue and West 55th Street, a block from McGee's.","d":"The Irish pub that inspired MacLaren's in How I Met Your Mother, where the show's creators used to meet. Inside, look for the big mural and the red leather booths like the gang's booth, plus HIMYM-themed touches. About a 12-minute walk north from Mama Mia: go up 9th Ave to 55th St, then one block east.","l":"The McGee's Pub sign at 240 W 55th St, between Broadway and 8th Ave.","h":"Sun–Thu 11 AM–2 AM (opens 11 AM; some listings show 10 AM). · (212) 957-3536","tel":"+12129573536","q":"McGee's Pub 240 W 55th St New York NY 10019"}],"around":[{"grp":"West Village · morning extras"},{"id":"bedford-street-west-village","k":"Stroll · West Village","img":"d5_wvcoffee","n":"Bedford Street & Grove Street","s":"One of the prettiest corners in the Village","cap":"A quiet Bedford Street sidewalk lined with brick townhouses.","d":"Wander the crooked little streets around the Friends building: Bedford, Grove, Barrow and Commerce. Red-brick townhouses, stoops and old lampposts make great birthday photos.","l":"Narrow streets that bend instead of following the grid, with brick townhouses and iron railings.","h":"Public streets, any time.","q":"Bedford Street and Grove Street New York"},{"id":"bleecker-street-west-village","k":"Stroll · Shopping","img":"d5_bleecker","n":"Bleecker Street Stroll","s":"Cafés, bakeries and little shops","cap":"Bleecker Street at Bank Street in the West Village.","d":"The West Village's main shopping street, running past Magnolia Bakery and lots of small boutiques and cafés. Easy to wander between stops.","l":"Low brick buildings with colorful shopfronts and awnings.","h":"Public street, any time.","q":"Bleecker Street West Village New York"},{"id":"grove-court","k":"Sight · Hidden mews","img":"d5_grovecourt","n":"Grove Court","s":"Grove St between Bedford St and Hudson St","cap":"The view through the iron gate into Grove Court.","d":"A tiny private row of 1850s houses tucked behind an iron gate on Grove Street, about a block west of the Friends building. Peek through the gate for a quiet, storybook view.","l":"The black iron gate on the north side of Grove St with the brick houses and gas lamps behind it.","h":"Private mews: view it from the gate on the sidewalk.","q":"Grove Court Grove Street New York"},{"id":"joes-pizza-carmine","k":"Lunch · Pizza","img":"d5_joes","n":"Joe's Pizza · Carmine St","s":"7 Carmine St · classic New York slice","cap":"The Joe's Pizza storefront on Carmine Street.","d":"A Greenwich Village institution since 1975, a few steps from Bleecker. A quick counter-service slice if you want something casual before heading to brunch.","l":"The red \"JOE'S PIZZA\" sign over the corner storefront at Carmine and Bleecker.","h":"About 10 AM–3 AM daily (Tue until 3 AM).","q":"Joe's Pizza 7 Carmine St New York NY 10014"},{"id":"jefferson-market-library","k":"Sight · Landmark","img":"d5_jml","n":"Jefferson Market Library","s":"425 6th Ave at W 10th St · Victorian Gothic tower","cap":"The Jefferson Market Library clock tower glowing at golden hour.","d":"A fairy-tale 1870s clock tower and former courthouse, once voted one of the most beautiful buildings in America. About a 5-minute walk east of the Friends building. The lobby is open to visitors during library hours.","l":"The tall brick clock tower with pointed Gothic arches and a white clock face.","h":"Tuesdays 10 AM–8 PM.","q":"Jefferson Market Library 425 6th Ave New York"},{"grp":"Gramercy & Flatiron · around brunch & The Friends Experience"},{"id":"flatiron-building","k":"Sight · Landmark","img":"d5_flatiron","n":"Flatiron Building","s":"175 5th Ave at 23rd St · about 10 min west of The Friends Experience","cap":"The wedge-shaped Flatiron Building seen from below.","d":"The famous triangular 1902 skyscraper. Walk west along 23rd St from The Friends Experience or Sunflower to see it, and stand at the point on 23rd St for the classic view.","l":"The thin wedge shape where Broadway crosses Fifth Avenue.","h":"Exterior view, any time. Now being converted to residences.","q":"Flatiron Building New York"},{"id":"madison-square-park","k":"Sight · Park","img":"d5_msp","n":"Madison Square Park","s":"Between 23rd & 26th St, 5th Ave & Madison Ave","cap":"The Shake Shack kiosk under the trees in Madison Square Park.","d":"A leafy park right across from the Flatiron Building, with paths, statues and the original Shake Shack kiosk. A nice place to sit for a few minutes between brunch and the 3:00 PM Friends Experience.","l":"The small green Shake Shack kiosk on the west side of the park near 23rd St.","h":"Winter hours 6 AM–11 PM (Nov 1–May 31).","q":"Madison Square Park New York"},{"id":"harry-potter-new-york","k":"Shop · Flatiron","img":"d5_hp","n":"Harry Potter New York","s":"935 Broadway at E 22nd St · next to the Flatiron Building","cap":"935–939 Broadway, home of the Harry Potter New York store.","d":"A big three-floor Harry Potter shop with a Butterbeer bar, robes and gifts. Fun to browse if you have time before or after The Friends Experience.","l":"The storefront at 935 Broadway, just south of the Flatiron Building.","h":"Mon–Sat 10 AM–9 PM (Sunday until 8 PM). Closed Christmas Day.","q":"Harry Potter New York 935 Broadway New York"},{"id":"eataly-flatiron","k":"Market · Italian","img":"d5_eataly","n":"Eataly Flatiron","s":"200 5th Ave at W 23rd St · Italian food hall & market","cap":"The Eataly sign on the Flatiron storefront.","d":"A huge Italian marketplace with counters, bakeries, coffee and gifts. Good for browsing or a warm drink across from the Flatiron Building.","l":"The EATALY lettering on the corner of 5th Ave and 23rd St.","h":"Generally 7 AM–11 PM (listed hours vary slightly by day).","q":"Eataly Flatiron 200 5th Ave New York"},{"grp":"Hell's Kitchen & Midtown West · around dinner & drinks"},{"id":"schmackarys-cookies","k":"Sweet Treat · Cookies","img":"d5_schmacks","n":"Schmackary's · Theater District","s":"362 W 45th St · NYC's favorite cookie since 2012","cap":"Eighth Avenue near West 46th Street, a block from Schmackary's on West 45th.","d":"A cookie shop famous on Broadway, with over 100 flavors and holiday boxes in December. A birthday cookie stop about 3 minutes' walk from Mama Mia 44SW.","l":"The Schmackary's sign on W 45th St, between 8th and 9th Ave.","h":"Sun–Thu 9 AM–11 PM (Fri–Sat until midnight). · (646) 801-9866","q":"Schmackary's 362 W 45th St New York"},{"id":"restaurant-row-hells-kitchen","k":"Stroll · Theater District","img":"d5_hk","n":"Restaurant Row & 9th Avenue","s":"W 46th St between 8th & 9th Ave","cap":"Ninth Avenue looking south from West 49th Street in Hell's Kitchen.","d":"Restaurant Row is a short block of brownstones with colorful awnings and theater crowds before showtime. Nice to stroll before or after dinner at Mama Mia, which is just around the corner.","l":"Brownstone stoops and restaurant awnings along W 46th St.","h":"Public street, any time. Best in the evening when the lights are on.","q":"Restaurant Row West 46th Street New York"}],"transitHtml":"<h2>Transit for the Birthday Loop</h2> <p class=\"lead\">Subway hops between the birthday stops, with street-level entrance photos so you know what to look for.</p> <h3 style=\"font-family:var(--serif);color:var(--navy);margin:22px 0 0\">1 · Hotel → West Village (morning)</h3> <div class=\"subgrid\"> <div class=\"subcard\"><div class=\"sb\"><h3>28 St <span class=\"line l123\">1</span> · 7th Ave</h3><p>About 2 minutes west of Cambria Chelsea on W 28th St. Look for the green globe lamp. Take the <b>downtown 1</b> 4 stops to <b>Christopher St–Sheridan Sq</b>.</p></div></div> <div class=\"subcard\"><div class=\"sb\"><h3>Christopher St–Sheridan Sq <span class=\"line l123\">1</span></h3><p>Come up at Christopher St & 7th Ave South. Walk west on Christopher St, then turn left on Bedford St to Grove St (about 7–8 minutes) for the Friends apartment.</p></div></div> </div> <h3 style=\"font-family:var(--serif);color:var(--navy);margin:22px 0 0\">2 · West Village → Gramercy (brunch ~1:00 PM)</h3> <div class=\"block\"> <ul class=\"steps\"> <li><b>Easiest:</b> taxi or rideshare from the West Village to 335 3rd Ave, about 15–20 minutes.</li> <li><b>Subway:</b> walk about 10 minutes east to <b>14 St–6 Av</b>, take the <span class=\"line ll\">L</span> toward Brooklyn 2 stops to <b>3 Av</b>, then walk north on 3rd Ave about 11 minutes to E 25th St.</li> <li><b>Brunch → Friends Experience:</b> walk south on 3rd Ave to E 23rd St, then west to Lexington Ave (about 5–10 minutes).</li> </ul> </div> <h3 style=\"font-family:var(--serif);color:var(--navy);margin:22px 0 0\">3 · Gramercy ↔ Cambria Chelsea (afternoon refresh)</h3> <div class=\"subgrid\"> <div class=\"subcard\"><div class=\"sb\"><h3>23 St <span class=\"line l6\">6</span> · Park Ave South</h3><p>The Friends Experience is at 23rd St & Lexington Ave, just east of Park Ave. Look for the red stair railings. Cambria Chelsea is an easy 15-minute walk west on 23rd St and up to W 28th St.</p></div></div> <div class=\"subcard\"><div class=\"sb\"><h3>23 St <span class=\"line lce\">C</span><span class=\"line lce\">E</span> · 8th Ave</h3><p>About 8–10 minutes west of the hotel. Take the <b>uptown C or E</b> 3 stops to <b>42 St–Port Authority</b> for dinner in Hell's Kitchen.</p></div></div> </div> <h3 style=\"font-family:var(--serif);color:var(--navy);margin:22px 0 0\">4 · → Mama Mia 44SW, 6:00 PM dinner</h3> <div class=\"block\"> <ul class=\"steps\"> <li><b>From Cambria Chelsea:</b> uptown <span class=\"line lce\">C</span>/<span class=\"line lce\">E</span> from 23 St & 8th Ave to <b>42 St–Port Authority</b>, then walk west to 9th Ave and north to W 44th St (about 5 minutes). Or a taxi, about 15–20 minutes.</li> <li><b>Straight from Gramercy:</b> a taxi across town takes about 15–25 minutes.</li> </ul> </div> <h3 style=\"font-family:var(--serif);color:var(--navy);margin:22px 0 0\">5 · Mama Mia 44SW → McGee's Pub → Hotel</h3> <div class=\"subgrid\"> <div class=\"subcard\"><div class=\"sb\"><h3>50 St <span class=\"line lce\">C</span><span class=\"line lce\">E</span> · 8th Ave</h3><p>Mama Mia → McGee's is an easy 12-minute walk: north on 9th Ave to W 55th St, then one block east. For the ride home, this entrance is at 8th Ave & 50th St, a few minutes from McGee's. <b>Downtown C or E</b> to 23 St.</p></div></div> <div class=\"subcard\"><div class=\"sb\"><h3>50 St <span class=\"line l123\">1</span> · Broadway</h3><p>About 5 minutes east of McGee's, at Broadway & 50th St (next to the pizza shop). <b>Downtown 1</b> to <b>28 St</b>, then walk east to Cambria Chelsea. A taxi home is also easy late at night.</p></div></div> </div>","chapterTitle":"All About You","chapterSub":"Your birthday in New York — favorite corners, a special afternoon, and a toast to you.","featuredIds":["friends-experience","friends-apartment","mama-mia-44sw","mcgees-pub"],"reservedIds":["friends-experience","mama-mia-44sw"],"chapterPoetic":"A whole day in New York saved for your birthday—favorite corners, a surprise afternoon, and a candlelight toast to you.","birthdayLetter":{"salute":"Happy Birthday, Jill","body":"From the moment we started dreaming about New York, I knew December 29 had to belong completely to you. Every corner of today was chosen for the things you love most—with no rush, and every toast raised to you.","sig":"— Love, Thomas"}},"day6":{"id":"day6","num":6,"short":"Dec 30","date":"Wednesday, Dec 30, 2026","title":"Last Morning in <em>Chelsea</em>","subtitle":"High Line, Chelsea Market & NJ Transit + AirTrain to EWR","kicker":"NYC · Day 6 of 6 · Departure Day ✈️","theme":"nyc","hero":"d6_hero","heroAlt":"The High Line elevated park in Chelsea","sunrise":"7:20 AM","sunset":"4:37 PM","chips":["Dec 30","Chelsea Morning","EWR → ORD → DSM"],"timeline":[{"time":"11:00 AM","label":"🧳 Checkout & Bags","jump":"cambria-chelsea-checkout-bags"},{"time":"Morning","label":"🌿 High Line & Market","jump":"high-line-chelsea"},{"time":"2:15 PM","label":"🚶 Grab Bags → Penn","jump":"cambria-chelsea-pickup-bags"},{"time":"~2:45 PM","label":"🚆 NJ Transit → EWR","jump":"nj-transit-airtrain-ewr"},{"time":"6:08 PM ET","label":"✈️ Fly Home","jump":"flight-ua254-ewr-ord"}],"plan":[{"grp":"Morning · Check Out & Leave Bags"},{"id":"cambria-chelsea-checkout-bags","k":"Hotel · Check-out by 11:00 AM","img":"d1_cambria","n":"Check Out & Store Bags at Cambria Chelsea","s":"123 W 28th St, between 6th & 7th Ave · check-out 11:00 AM","cap":"West 28th Street near the Cambria Hotel Chelsea.","d":"Check out by <b>11:00 AM</b>, then ask the front desk to hold your bags while you enjoy a last, slow morning in Chelsea. The hotel has offered <b>free luggage storage for guests</b>, and the front desk is open 24 hours. Grab the free lobby coffee (6:30–10 AM) before you head out.<br><br><b>Hotel:</b> 123 W 28th St","l":"The Cambria Hotel entrance on W 28th St, between 6th and 7th Ave. The bell/front desk is just inside the lobby.","h":"Check-out 11:00 AM (hotel policy). Confirm bag storage with the front desk at check-out.","tel":"+12122444477","telLabel":"Call hotel (212) 244-4477","q":"Cambria Hotel New York Chelsea 123 W 28th St New York NY 10001"},{"grp":"Late Morning – Early Afternoon · Last-Morning Chelsea Loop"},{"note":"loop","ic":"🚶","t":"All on foot, all close to the hotel","b":"The High Line, Chelsea Market and Little Island are a short walk west and south of Cambria Chelsea, and Moynihan Train Hall is about 5 minutes north. Go at your own pace, and wander back to the hotel whenever you like."},{"id":"high-line-chelsea","k":"Elevated Park · ~10–12 min walk from hotel","img":"d6_highline","n":"The High Line","s":"Elevated park on an old freight rail line · enter at W 30th St & 10th Ave (closest) or W 23rd St","cap":"The 23rd Street Lawn on the High Line on a snowy February morning.","d":"A crisp elevated walk above the West Side, with old rail tracks running through the plantings and skyline views between the buildings. From the hotel, walk west on 28th to 10th Ave and north to the W 30th St entrance, then stroll south toward Chelsea Market at 15th–16th St. Free.","l":"The glass stair-and-elevator towers at the entrances, and the steel rails set into the walkway. At Chelsea Market the park passes right over 10th Ave.","h":"Open 7 AM–8 PM (December 1 – March 31 hours). The Rail Yard Preserve between 30th and 34th St closes at dusk.","q":"The High Line W 30th St & 10th Ave entrance New York"},{"id":"chelsea-market","k":"Food Hall & Shops · ~15 min walk from hotel","img":"d6_chelsea","n":"Chelsea Market","s":"75 9th Ave, between W 15th & W 16th St · indoor food hall in the old Nabisco factory","cap":"The arched Chelsea Market entrance with its gold \"CHELSEA MARKET\" lettering.","d":"A warm indoor stop for lunch, treats and last-minute souvenirs, with casual food stalls and small shops along one long brick-lined concourse. The High Line runs right past it, so it's an easy walk down from the park. See Last-Morning Food for stalls inside.","l":"The big arched doorway and gold \"CHELSEA MARKET\" sign on the brick Nabisco building. Entrances on 9th Ave and 10th Ave.","h":"Open 7 AM–10 PM daily (Wed, Dec 30 is a regular day). Individual stalls set their own hours.","tel":"+12126522121","telLabel":"Call market","q":"Chelsea Market 75 9th Ave New York NY"},{"id":"little-island-pier-55","k":"Waterfront Park · ~4 min walk south of Chelsea Market","img":"d6_little","n":"Little Island","s":"Pier 55, Hudson River Park at W 13th St · free park on tulip-shaped pillars","cap":"Little Island's tulip-shaped concrete pillars and winding paths at Pier 55.","d":"A quick, pretty photo stop on the Hudson: a small park floating on sculpted concrete \"tulips,\" with paths that climb to lookout points over the river and the skyline. Walk south along the waterfront from Chelsea Market.","l":"The rows of white tulip-shaped pillars rising out of the river, and the two bridge entrances from the Hudson River Park walkway.","h":"Open 6 AM–9 PM (November 1 – December 31 hours). Can close in bad weather.","q":"Little Island Pier 55 New York"},{"id":"moynihan-train-hall","k":"Landmark Hall · ~5 min walk north of hotel","img":"d6_moyn","n":"Moynihan Train Hall","s":"421 8th Ave, between W 31st & W 33rd St · grand skylit hall across from Penn Station","cap":"The soaring glass-and-steel skylight over Moynihan Train Hall.","d":"The beautifully restored former Farley Post Office, now a bright train hall with a huge glass skylight, a big clock and shops. A lovely last NYC sight, and an easy place to sit or grab a snack. <b>Note:</b> NJ Transit tickets and the NJ Transit concourse are in <b>Penn Station</b> next door, on the 7th Ave side, not in Moynihan.","l":"The columned stone post office building on 8th Ave, entrances marked \"TO TRAINS\", and the vast skylight inside.","h":"Open 5 AM–1 AM daily.","q":"Moynihan Train Hall 421 8th Ave New York NY"},{"grp":"~2:15 PM · Bags & Walk to Penn Station"},{"id":"cambria-chelsea-pickup-bags","k":"Hotel · ~2:15–2:30 PM","img":"d1_cambria","n":"Pick Up Bags & Walk to Penn Station","s":"Cambria Chelsea → Penn Station · ~6 min walk north on 7th Ave","cap":"West 28th Street near the Cambria Hotel Chelsea.","d":"Head back to the hotel around <b>2:15–2:30 PM</b>, collect your bags from the front desk, and do a last room-and-lobby check for chargers. Then walk east to 7th Ave and north about 4 blocks to Penn Station (7th Ave, between W 31st and W 33rd St), arriving around <b>2:40 PM</b>.","l":"Madison Square Garden, the round arena sitting above Penn Station, comes into view as you walk up 7th Ave.","h":"Leave the hotel ~2:15–2:30 PM ET.","tel":"+12122444477","telLabel":"Call hotel","q":"Pennsylvania Station 7th Ave New York NY"},{"grp":"~2:45 PM · NJ Transit + AirTrain to Newark"},{"id":"nj-transit-airtrain-ewr","k":"Train · NJ Transit + AirTrain · ~2:45 PM","img":"d6_njttrain","n":"NJ Transit + AirTrain to Newark Airport","s":"Penn Station → Newark Liberty Airport Station → AirTrain · arrive EWR ~3:45–4:00 PM ET","cap":"An NJ Transit train at the platform in New York Penn Station.","d":"<b>1.</b> In Penn Station, go down to the <b>NJ Transit concourse</b> (7th Ave side) and buy a ticket to <b>\"Newark Airport\"</b> in the NJ Transit app or at a ticket machine: <b>$17.25 per adult</b>, AirTrain included. Buying on board costs $5 more.<br><b>2.</b> Check the departure board for a <b>Northeast Corridor</b> or <b>North Jersey Coast Line</b> train marked with the <b>✈ airplane symbol</b>. Tracks are usually posted about 10 minutes before departure.<br><b>3.</b> Ride ~25–30 min to <b>Newark Liberty International Airport Station</b>. Stay on past Newark Penn Station, which is one stop before the airport.<br><b>4.</b> <b>Keep your ticket or QR code</b> and scan it at the AirTrain fare gate.<br><b>5.</b> Ride the AirTrain ~7–10 min to your terminal (United: usually <b>Terminal C</b>).<br><br>Full details and entrance photos are on the <b>Train to EWR</b> tab.","l":"The ✈ airplane symbol next to airport trains on the departure board, and the yellow \"AirTrain\" signs at the airport station.","h":"Target ~2:45 PM ET departure from Penn Station → EWR ~3:45–4:00 PM ET.","q":"NJ Transit concourse Penn Station New York"},{"grp":"Evening · Fly Home"},{"id":"flight-ua254-ewr-ord","k":"Flight · United · 6:08 PM ET","img":"","n":"Fly EWR → ORD · UA254","s":"Departs Newark 6:08 PM ET · arrives O'Hare 8:01 PM CT · Seats 12A / 12C","cap":"Inside United's Terminal C at Newark Liberty.","d":"United flies mostly from <b>Terminal C</b> at Newark, though some United departures use Terminal A, so check your boarding pass or the United app for the terminal and gate. With a ~3:45–4:00 PM arrival, you'll have a comfortable 2+ hour buffer for holiday-week security lines.","l":"United check-in and bag drop in Terminal C, then your gate on the departure screens.","h":"Scheduled 6:08 PM ET → 8:01 PM CT.","q":"Newark Liberty International Airport Terminal C"},{"note":"layover","ic":"⏳","t":"O'Hare layover · ~1 hr 30 min","b":"Land 8:01 PM CT, next flight 9:31 PM CT. United domestic flights use Terminal 1 at O'Hare (some United Express flights use Terminal 2). Check the arrival screens for your DSM gate."},{"id":"flight-ua5396-ord-dsm","k":"Flight · United · 9:31 PM CT","img":"","n":"Fly ORD → DSM · UA5396","s":"Departs O'Hare 9:31 PM CT · lands Des Moines 11:17 PM CT · Seats 11A / 11B","cap":"Holiday decorations in the O'Hare ticketing area.","d":"Last leg home to Des Moines. Welcome home!","l":"Your DSM gate on the departure screens.","h":"Scheduled 9:31 PM CT → 11:17 PM CT.","q":"Chicago O'Hare International Airport Terminal 1"}],"food":[{"grp":"Bagels · near Penn Station & the hotel"},{"id":"brooklyn-bagel-coffee-8th-ave","k":"Bagels · ~8 min walk","img":"d6_bagel","n":"Brooklyn Bagel & Coffee Company","s":"286 8th Ave, near W 24th–25th St · classic bagel shop","cap":"A bacon, egg and cheese sandwich on an everything bagel (photo from another NYC bagel shop).","d":"A classic New York bagel shop on 8th Ave, a short walk south-west of the hotel. Easy for a sit-down or grab-and-go breakfast.","l":"The bagel shop storefront at 286 8th Ave.","h":"Wednesdays: listed 6:30 AM–3 PM.","q":"Brooklyn Bagel & Coffee Company 286 8th Ave New York NY"},{"id":"best-bagel-coffee-w35","k":"Bagels · ~8–10 min walk north","img":"d6_bagelshop","n":"Best Bagel & Coffee","s":"225 W 35th St, between 7th & 8th Ave · bagel shop just north of Penn Station","cap":"A classic New York bagel shop storefront (photo from another NYC bagel shop).","d":"A neighborhood bagel shop one block north of Penn Station, handy if you're already up near the station or want bagels to take along for the train.","l":"The shop at 225 W 35th St, mid-block between 7th and 8th Ave.","h":"Monday–Friday: listed 6 AM–5 PM (weekends 7 AM–5 PM).","tel":"+12125644409","telLabel":"Call (212) 564-4409","q":"Best Bagel & Coffee 225 W 35th St New York NY"},{"grp":"Breakfast & lunch · Chelsea classics"},{"id":"johnys-luncheonette","k":"Classic Luncheonette · ~5 min walk","img":"d6_eighth","n":"Johny's Luncheonette","s":"124 W 25th St, between 6th & 7th Ave · old-school Chelsea luncheonette","cap":"Eighth Avenue in Chelsea, a few blocks west of Johny's Luncheonette.","d":"A cozy, old-school Chelsea luncheonette with a counter and classic breakfast and lunch plates. Three blocks south of the hotel.","l":"The small luncheonette storefront at 124 W 25th St.","h":"Daily: listed 8 AM–2 PM.","tel":"+12122436230","telLabel":"Call (212) 243-6230","q":"Johny's Luncheonette 124 W 25th St New York NY"},{"id":"coppelia-chelsea","k":"Casual Diner · ~15–18 min walk south","img":"d6_w14","n":"Coppelia","s":"207 W 14th St, between 7th & 8th Ave · casual, colorful 24-hour diner","cap":"West 14th Street between 6th and 7th Ave, near Coppelia.","d":"A bright, casual 24-hour diner known for Cuban sandwiches, rice plates and big breakfasts. A relaxed sit-down lunch on the walk back up from Little Island or Chelsea Market.","l":"The colorful diner front at 207 W 14th St.","h":"Listed as open 24 hours, every day.","q":"Coppelia 207 W 14th St New York NY"},{"grp":"Inside Chelsea Market"},{"id":"los-tacos-no-1-chelsea-market","k":"Tacos · Chelsea Market","img":"d6_tacos","n":"Los Tacos No. 1 · Chelsea Market","s":"75 9th Ave, main concourse · quick, popular taco counter","cap":"The Los Tacos No. 1 storefront in Manhattan.","d":"A fast, casual taco counter inside Chelsea Market with tortillas pressed to order. Expect a line at peak lunch, but it moves quickly.","l":"The \"LOS TACOS No.1\" signs along the main concourse.","h":"Daily: 11 AM–10 PM (Chelsea Market listing).","tel":"+12122460343","telLabel":"Call","q":"Los Tacos No. 1 Chelsea Market New York"},{"id":"amys-bread-chelsea-market","k":"Bakery · Chelsea Market","img":"d6_bread","n":"Amy's Bread · Chelsea Market","s":"75 9th Ave, main concourse · NYC bakery for coffee, pastries & sandwiches","cap":"Fresh pastries and croissants in a bakery case.","d":"A beloved New York bakery inside Chelsea Market, good for a morning coffee and pastry or a sandwich to go.","l":"The Amy's Bread counter on the main concourse.","h":"Daily: 8 AM–6 PM (Chelsea Market listing).","tel":"+12124624338","telLabel":"Call (212) 462-4338","q":"Amy's Bread Chelsea Market New York"},{"id":"fat-witch-bakery-chelsea-market","k":"Brownies · Chelsea Market · souvenirs","img":"d6_brownie","n":"Fat Witch Bakery · Chelsea Market","s":"75 9th Ave, main concourse · famous brownies, gift boxes packed while you watch","cap":"A rich chocolate brownie.","d":"Famous New York brownies, and an easy sweet souvenir to bring home. They pack gift boxes right in front of you.","l":"The Fat Witch counter with stacked brownie boxes on the main concourse.","h":"Daily: 10 AM–7 PM (Fat Witch's own site; the Chelsea Market listing shows 11 AM–6 PM).","tel":"+12128071335","telLabel":"Call (212) 807-1335","q":"Fat Witch Bakery Chelsea Market New York"}],"transitHtml":"<h2>Train to Newark Airport 🚆</h2> <p class=\"lead\">NJ Transit + AirTrain from New York Penn Station to EWR, step by step, with street-level photos of the entrances.</p> <h3 style=\"font-family:var(--serif);color:var(--navy);margin:6px 0 0\">Finding the entrances</h3> <div class=\"subgrid\"> <div class=\"subcard\"><div class=\"sb\"><h3>Penn Station · 7th Ave</h3><p>Main entrance on <b>7th Ave, between W 31st & W 33rd St</b>, under Madison Square Garden. Best entrance for NJ Transit. Walk north up 7th Ave from the hotel (~6 min) and go down the stairs/escalators inside.</p><a class=\"map\" target=\"_blank\" rel=\"noopener\" href=\"https://www.google.com/maps/search/?api=1&query=Penn+Station+7th+Ave+entrance+New+York\">Open in Google Maps ›</a></div></div> <div class=\"subcard\"><div class=\"sb\"><h3>NJ Transit entrance · Penn Station</h3><p>Look for the <b>NJ Transit</b> signs at the Penn Station entrances. NJ Transit's ticket windows, ticket machines and concourse are on the 7th Ave side of Penn Station.</p></div></div> <div class=\"subcard\"><div class=\"sb\"><h3>Moynihan Train Hall · 8th Ave</h3><p>Entrances on <b>8th Ave at W 31st & W 33rd St</b>, marked \"TO TRAINS\". Beautiful to see, and connected to the same platforms, but NJ Transit says to use its concourse in Penn Station for NJ Transit trains.</p><a class=\"map\" target=\"_blank\" rel=\"noopener\" href=\"https://www.google.com/maps/search/?api=1&query=Moynihan+Train+Hall+8th+Ave+New+York\">Open in Google Maps ›</a></div></div> <div class=\"subcard\"><div class=\"sb\"><h3>NJ Transit concourse</h3><p>Downstairs in Penn Station: departure boards, the NJ Transit ticket office (390 7th Ave, weekdays 6 AM–11 PM) and ticket machines. Tracks are usually posted about 10 minutes before departure, so wait near the board.</p></div></div> </div> <div class=\"faregrid\"> <div class=\"fare\"> <small>2026 NJ Transit adult one-way fare</small> <div class=\"big\">$17.25 <span style=\"font-size:16px;color:#e3e5ec;font-family:var(--sans);font-weight:500\">per adult</span></div> <p>New York Penn Station → Newark Liberty International Airport Station. <b>$34.50 for two.</b> The <b>AirTrain fee is included</b> in the NJ Transit ticket, so there's nothing extra to buy for the AirTrain.</p> </div> <div class=\"keep\">🎟️ <b>Don't throw away your ticket!</b> Keep your paper ticket or the QR code in the NJ Transit app until you reach your terminal. You need to <b>scan it at the AirTrain fare gate</b> at the airport station to get to the AirTrain.</div> </div> <div class=\"block\"> <h3>Step by step</h3> <ol class=\"steps big\"> <li><b>~2:15–2:30 PM:</b> Pick up bags at Cambria Chelsea and walk ~6 min north on 7th Ave to Penn Station (arrive ~2:40 PM).</li> <li><b>Buy tickets before boarding:</b> in the NJ Transit app or at a ticket machine, choose destination <b>\"Newark Airport\"</b> (or \"Newark Liberty Intl Airport\"). Buying on board adds a <b>$5</b> surcharge.</li> <li><b>Find your train:</b> on the departure board, look for a <b>Northeast Corridor</b> or <b>North Jersey Coast Line</b> train with the <b>✈ airplane symbol</b>, which marks trains stopping at Newark Airport.</li> <li><b>Ride ~25–30 min</b> to <b>Newark Liberty International Airport Station</b>. Newark Penn Station is one stop before, so stay on.</li> <li><b>Scan your ticket</b> at the AirTrain fare gate, then ride the AirTrain to your terminal (~7–10 min). From the train station, the AirTrain reaches <b>Terminal C first</b>, then B, then A.</li> <li><b>United</b> flies mostly from <b>Terminal C</b>; some United flights leave from Terminal A. Check your boarding pass or the United app.</li> </ol> <div class=\"pair land\"> <figure><figcaption>Departure boards in Penn Station: look for the ✈ symbol by trains stopping at Newark Airport.</figcaption></figure> <figure><figcaption>Follow the yellow \"AirTrain\" signs at Newark Airport Station, then scan your ticket at the fare gate.</figcaption></figure> </div> </div> <div class=\"pairgrid\"> <div class=\"subcard\"><div class=\"sb\"><h3>AirTrain at Terminal C</h3><p>The AirTrain station at Terminal C, United's main terminal. From here it's a short walk into the terminal for check-in and security.</p></div></div> <div class=\"subcard\"><div class=\"sb\"><h3>Inside Terminal C</h3><p>United's Terminal C concourse. UA254 departs <b>6:08 PM ET</b> for Chicago O'Hare. Booked on United</p></div></div> </div> <div class=\"note\"><b>AirTrain construction:</b> Earlier in 2026, free shuttle buses replaced the AirTrain between the airport train station and the terminals on most weekdays from 5 AM to 3 PM (through Dec 11). You'll arrive after 3 PM, but if signs point to a shuttle, follow them; Port Authority staff will direct you.</div> <div class=\"note\"><b>Timing:</b> Leave the hotel ~2:15–2:30 PM ET → Penn Station ~2:40 PM → EWR ~3:45–4:00 PM ET → UA254 at 6:08 PM ET. That leaves a comfortable 2+ hour buffer for holiday-week security.</div>","chapterTitle":"Until Next Time","chapterSub":"One last slow morning along the High Line and Chelsea Market before heading home.","featuredIds":["high-line-chelsea","chelsea-market"],"reservedIds":[],"chapterPoetic":"One last slow morning in Chelsea before we carry New York home with us."}};
 window.TRIP_INFO = {"hotel":{"name":"Cambria Hotel New York – Chelsea","address":"123 W 28th St, New York, NY 10001","cross":"Between 6th & 7th Ave","phone":"(212) 244-4477","phoneHref":"+12122444477","dates":"Dec 25 – Dec 30, 2026","notes":"Front desk open 24 hours. Social Circle bar & bistro downstairs. Check-out 11:00 AM (free luggage storage on Dec 30).","img":"d1_cambria","maps":"https://www.google.com/maps/search/?api=1&query=Cambria+Hotel+New+York+Chelsea+123+W+28th+St+New+York+NY+10001","nights":"5 nights (Dec 25 – Dec 30, 2026)"},"confirmations":[{"title":"United Airlines (Flights)","code":"J4CRM2","sub":"Dec 25: UA6117 (DSM 2:54 PM CT → IAH 5:25 PM CT, seats Thomas 21D / Jill 22D) + UA1444 (IAH 7:55 PM CT → EWR 12:20 AM ET Sat Dec 26, seats Jill 22A / Thomas 22C) · Dec 30: UA254 (EWR 6:08 PM ET → ORD, seats 12A/12C) + UA5396 (ORD 9:31 PM CT → DSM 11:17 PM CT, seats 11A/11B)","dayId":"day1","essential":true,"category":"Flights"},{"title":"Carmel Car & Limousine (Sat, Dec 26 · EWR → Hotel)","code":"18353790","sub":"Luxury Sedan · 1:00 AM ET curbside (OUT) pickup at Newark, tracking UA1444 · to Cambria Chelsea, 123 W 28th St · Carmel 1-866-666-6666","dayId":"day1","essential":true,"category":"Transfer"},{"title":"National Car Rental (Dec 27–28)","code":"149869826","sub":"313 W 56th St · (646) 692-3999 · Pickup Sun 9:30 AM, due Mon 9:30 AM · Counter closes Sun 8:00 PM (no after-hours drop-off), opens Mon 7:30 AM","dayId":"day3","essential":true,"category":"Rental Car"},{"title":"The Friends Experience (Dec 29 · 3:00 PM ET)","code":"ULTIMATE","sub":"130 E 23rd St (Gramercy) · Confirmed open Tue Dec 29 for holiday week (10 AM–8 PM) · Arrive ~2:50 PM","dayId":"day5","essential":false,"category":"Birthday Surprise"},{"title":"Mama Mia 44SW (Dec 29 · 6:00 PM ET)","code":"RESERVED","sub":"621 9th Ave (Hell's Kitchen) · Birthday dinner reservation at 6:00 PM ET","dayId":"day5","essential":false,"category":"Dining"}],"omny":{"fare":"$3.00 per ride","cap":"$35.00 rolling 7-day cap (after 12 rides, the rest of the week is free)","details":" Use the <b>same card or device</b> every time so your rides count toward the $35 cap. Each of you taps your own card or phone. Also works on the Roosevelt Island Tram!"},"subways":[{"name":"28 St <span class='line l123'>1</span> · 7th Ave","desc":"About 2 min west on W 28th St. Look for the green globe lamp. Uptown 1 toward Times Square, Columbus Circle & National (W 56th St); downtown 1 toward Greenwich Village & Lower Manhattan."},{"name":"28 St <span class='line lnrw'>R</span><span class='line lnrw'>W</span> · Broadway","desc":"About 3 min east on W 28th St. Look for the red awning. Downtown R/W toward Union Square, SoHo & Lower Manhattan; uptown toward Herald Square & Midtown."},{"name":"23 St <span class='line lfm'>F</span><span class='line lfm'>M</span> · 6th Ave","desc":"About 6–7 min southeast at 6th Ave & 23rd St. Uptown F/M straight to Rockefeller Center (47–50 Sts); downtown F to 2nd Ave (Freemans/LES) & DUMBO (York St)."},{"name":"23 St <span class='line lce'>C</span><span class='line lce'>E</span> · 8th Ave","desc":"About 8–10 min southwest at 8th Ave & 23rd St. Uptown C/E toward Penn Station (34 St), Times Square & Hell's Kitchen."}],"flights":{"airline":"United Airlines","confirmation":"J4CRM2","outbound":[{"flight":"UA6117","date":"Fri, Dec 25","route":"Des Moines (DSM) → Houston (IAH)","times":"2:54 PM CT → 5:25 PM CT","note":"Seats Thomas 21D / Jill 22D · 2 hr 30 min layover in Houston"},{"flight":"UA1444","date":"Fri, Dec 25","route":"Houston (IAH) → Newark (EWR)","times":"7:55 PM CT → 12:20 AM ET (Sat, Dec 26)","note":"Seats Jill 22A / Thomas 22C"}],"return":[{"flight":"UA254","date":"Wed, Dec 30","route":"Newark (EWR) → Chicago O'Hare (ORD)","times":"Departs 6:08 PM ET","note":"Seats 12A / 12C · ~1 hr 30 min layover at O'Hare"},{"flight":"UA5396","date":"Wed, Dec 30","route":"Chicago O'Hare (ORD) → Des Moines (DSM)","times":"9:31 PM CT → 11:17 PM CT","note":"Seats 11A / 11B · Welcome home"}]},"transfers":{"arrival":{"title":"Carmel Car & Limousine Luxury Sedan (EWR → Cambria Chelsea)","date":"Sat, Dec 26 · 1:00 AM ET","confirmation":"18353790","details":"Luxury Sedan (1–3 passengers), Trip #18353790. Curbside (OUT) pickup at Newark tracking UA1444, which lands 12:20 AM ET. Destination: 123 W 28th St. Paid $115.20 total. Carmel reservations: 1-866-666-6666."},"departure":{"title":"NJ Transit + AirTrain (Penn Station → EWR)","date":"Wed, Dec 30 · Leave ~2:45 PM ET","fare":"$17.25 / person (includes AirTrain)","details":"Walk ~5–8 min from Cambria Chelsea to Penn Station (7th Ave Concourse). Board NJ Transit Northeast Corridor or North Jersey Coast Line to Newark Liberty Airport Station, then AirTrain to Terminal C. Keep your paper ticket or app barcode for the AirTrain gates."}},"rentalCar":{"provider":"National Car Rental","confirmation":"149869826","address":"313 W 56th St, New York, NY 10019","phone":"(646) 692-3999","phoneHref":"+16466923999","pickup":"Sun, Dec 27 · 9:30 AM ET","due":"Mon, Dec 28 · 9:30 AM ET","hoursNote":"Counter closes Sun 8:00 PM (no after-hours drop-off) and reopens Mon 7:30 AM."},"emergency":[{"label":"Emergency (Police / Fire / EMS)","value":"911","href":"tel:911"},{"label":"NYC Non-Emergency & Transit Info","value":"311","href":"tel:311"},{"label":"Cambria Hotel Chelsea (24h Front Desk)","value":"(212) 244-4477","href":"tel:+12122444477"},{"label":"United Airlines Reservations","value":"(800) 864-8331","href":"tel:+18008648331"},{"label":"National Car Rental (W 56th St)","value":"(646) 692-3999","href":"tel:+16466923999"}]};
 window.STOP_COORDS = {"coords":{"cambria-hotel":[40.7465,-73.9918],"cambria-chelsea-checkin":[40.7465,-73.9918],"cambria-chelsea-checkout-bags":[40.7465,-73.9918],"cambria-chelsea-pickup-bags":[40.7465,-73.9918],"cambria-social-circle":[40.7465,-73.9918],"flight-ua6117-dsm-iah":[41.534,-93.6631],"flight-ua1444-iah-ewr":[40.6895,-74.1745],"carmel-ewr-pickup":[40.6895,-74.1745],"macys-herald-square-windows":[40.7505,-73.9895],"empire-state-building-christmas-lights":[40.7484,-73.9857],"madison-square-park":[40.742,-73.9876],"rockefeller-center-christmas-tree":[40.7587,-73.9787],"tara-mor":[40.7493,-73.9936],"mollys-shebeen":[40.7385,-73.9829],"tick-tock-diner":[40.7524,-73.9939],"skylight-diner":[40.7536,-73.9969],"ny-pizza-suprema":[40.7502,-73.9953],"freemans":[40.7219,-73.9924],"lombardis-pizza":[40.7216,-73.9956],"top-of-the-rock":[40.7593,-73.9794],"st-patricks-cathedral":[40.7585,-73.976],"saks-fifth-ave-windows":[40.7581,-73.9772],"bryant-park-winter-village":[40.7536,-73.9832],"freeman-alley-art":[40.7219,-73.9924],"nolita-streets":[40.7229,-73.9953],"soho-cast-iron-district":[40.7233,-74.0005],"roosevelt-island-tram":[40.7614,-73.9642],"the-campbell":[40.7527,-73.9782],"beast-and-butterflies":[40.7629,-73.9845],"shcem":[41.0912,-73.8617],"hh":[41.0897,-73.8617],"olddutch":[41.0892,-73.8622],"lyndhurst":[41.0558,-73.8654],"tarrytown":[41.0762,-73.8587],"walkway":[41.7107,-73.941],"fdr":[41.7676,-73.9355],"princeton":[40.3431,-74.6551],"pum":[40.3471,-74.6579],"palmer":[40.3501,-74.6615],"newhope":[40.3643,-74.9513],"bridge":[40.3659,-74.9482],"peddlers":[40.3358,-75.0604],"yale":[41.3163,-72.9223],"branford":[41.3106,-72.9296],"pepe":[41.3029,-72.9169],"sallys":[41.3033,-72.9158],"mystic":[41.3611,-71.9652],"bascule":[41.3543,-71.9686],"mistick":[41.3728,-71.9587],"liberty":[39.9496,-75.1503],"indep":[39.9489,-75.15],"eastern":[39.9683,-75.1727],"rocky":[39.9656,-75.181],"reading":[39.9533,-75.159],"breakers":[41.4699,-71.2983],"marble":[41.4622,-71.3054],"cliffwalk":[41.4737,-71.2987],"thames":[41.4878,-71.3143],"lincoln":[38.8893,-77.0502],"wwii":[38.8894,-77.0405],"monument":[38.8895,-77.0353],"nmnh":[38.8913,-77.0261],"georgetown":[38.9076,-77.0723],"washington-street-dumbo":[40.7033,-73.9896],"pebble-beach-main-street-park":[40.7044,-73.9901],"time-out-market-new-york":[40.7034,-73.9921],"brooklyn-heights-promenade":[40.696,-73.9967],"brooklyn-bridge":[40.7003,-73.9897],"butler-dumbo":[40.7032,-73.9929],"julianas-pizza":[40.7027,-73.9934],"grimaldis-dumbo":[40.7026,-73.9932],"westville-dumbo":[40.7024,-73.9895],"little-italy-chinatown":[40.7191,-73.9973],"the-oculus":[40.7115,-74.0113],"911-memorial-plazas":[40.7115,-74.0134],"staten-island-ferry":[40.7013,-74.0132],"balthazar-bakery":[40.7227,-73.9983],"ferrara-bakery":[40.7191,-73.9969],"katzs-delicatessen":[40.7222,-73.9874],"gapstow-bridge":[40.7668,-73.9739],"the-mall-central-park":[40.772,-73.9718],"bethesda-terrace":[40.7739,-73.9708],"bow-bridge":[40.7758,-73.9718],"the-met":[40.7794,-73.9632],"lexington-candy-shop":[40.7777,-73.957],"jg-melon":[40.7712,-73.9598],"cafe-sabarsky":[40.7812,-73.9603],"grand-central-terminal":[40.7527,-73.9772],"grand-central-whispering-gallery":[40.7525,-73.9774],"grand-central-market":[40.7528,-73.9765],"nypl-schwarzman-building":[40.7532,-73.9822],"chrysler-building-lobby":[40.7516,-73.9755],"grand-brasserie":[40.7531,-73.9775],"friends-apartment":[40.7324,-74.0054],"washington-square-park":[40.7308,-73.9973],"magnolia-bakery":[40.7357,-74.0051],"sunflower-gramercy":[40.74,-73.9822],"friends-experience":[40.7393,-73.9866],"mama-mia-44sw":[40.7615,-73.9951],"mcgees-pub":[40.7647,-73.9834],"bedford-street-west-village":[40.7324,-74.0054],"bleecker-street-west-village":[40.7352,-74.0046],"grove-court":[40.7327,-74.0052],"joes-pizza-carmine":[40.7306,-74.0021],"jefferson-market-library":[40.7347,-73.999],"flatiron-building":[40.7411,-73.9897],"harry-potter-new-york":[40.7402,-73.9896],"eataly-flatiron":[40.7421,-73.9899],"schmackarys-cookies":[40.7596,-73.9901],"restaurant-row-hells-kitchen":[40.7604,-73.99],"high-line-chelsea":[40.748,-74.0048],"chelsea-market":[40.7424,-74.0061],"little-island-pier-55":[40.7421,-74.0103],"moynihan-train-hall":[40.7513,-73.9963],"nj-transit-airtrain-ewr":[40.7506,-73.9935],"flight-ua254-ewr-ord":[40.6895,-74.1745],"flight-ua5396-ord-dsm":[41.9742,-87.9073],"brooklyn-bagel-coffee-8th-ave":[40.7463,-73.9977],"best-bagel-coffee-w35":[40.7523,-73.9909],"johnys-luncheonette":[40.7448,-73.9918],"coppelia-chelsea":[40.7388,-74.0005],"los-tacos-no-1-chelsea-market":[40.7425,-74.006],"amys-bread-chelsea-market":[40.7424,-74.0062],"fat-witch-bakery-chelsea-market":[40.7423,-74.0059]},"schedule":[{"day":"day1","iso":"2026-12-26T00:20:00-05:00","title":"Arrive at Newark (UA1444)","loc":"Newark Liberty Airport · Terminal C","stopId":"flight-ua1444-iah-ewr"},{"day":"day1","iso":"2026-12-26T01:00:00-05:00","title":"Carmel Luxury Sedan Pickup","loc":"EWR Terminal C Curbside (OUT)","stopId":"carmel-ewr-pickup"},{"day":"day1","iso":"2026-12-26T01:40:00-05:00","title":"Check In at Cambria Chelsea","loc":"123 W 28th St, New York","stopId":"cambria-chelsea-checkin"},{"day":"day2","iso":"2026-12-26T10:30:00-05:00","title":"Brunch at Freemans","loc":"Freeman Alley, Lower East Side","stopId":"freemans"},{"day":"day2","iso":"2026-12-26T15:30:00-05:00","title":"Top of the Rock at Sunset","loc":"30 Rockefeller Plaza · Reserved 3:30 PM","stopId":"top-of-the-rock"},{"day":"day3","iso":"2026-12-27T09:30:00-05:00","title":"National Car Rental Pickup","loc":"313 W 56th St, Midtown West","stopId":"cambria-hotel"},{"day":"day4","iso":"2026-12-28T09:30:00-05:00","title":"Explore DUMBO & Brooklyn Bridge","loc":"York St (F) → DUMBO → Manhattan","stopId":"washington-street-dumbo"},{"day":"day5","iso":"2026-12-29T10:00:00-05:00","title":"Birthday Morning in the West Village","loc":"90 Bedford St & Grove St","stopId":"friends-apartment"},{"day":"day5","iso":"2026-12-29T13:00:00-05:00","title":"Birthday Brunch at Sunflower Gramercy","loc":"335 3rd Ave, Gramercy","stopId":"sunflower-gramercy"},{"day":"day5","iso":"2026-12-29T14:30:00-05:00","title":"The Friends Experience","loc":"130 E 23rd St, Flatiron","stopId":"friends-experience"},{"day":"day5","iso":"2026-12-29T18:30:00-05:00","title":"Birthday Dinner at Mama Mia 44SW","loc":"621 9th Ave, Hell's Kitchen","stopId":"mama-mia-44sw"},{"day":"day5","iso":"2026-12-29T20:30:00-05:00","title":"Birthday Nightcap at McGee's Pub","loc":"240 W 55th St, Midtown","stopId":"mcgees-pub"},{"day":"day6","iso":"2026-12-30T11:00:00-05:00","title":"Check Out & Store Bags","loc":"Cambria Hotel Chelsea","stopId":"cambria-chelsea-checkout-bags"},{"day":"day6","iso":"2026-12-30T14:45:00-05:00","title":"NJ Transit + AirTrain to Newark","loc":"Penn Station · 7th Ave Concourse","stopId":"nj-transit-airtrain-ewr"},{"day":"day6","iso":"2026-12-30T18:08:00-05:00","title":"Return Flight to Chicago (UA254)","loc":"Newark Liberty Airport · Terminal C","stopId":"flight-ua254-ewr-ord"}]};
@@ -3736,6 +4146,7 @@ window.IMG_MAP = {"d1_cambria":"data:image/webp;base64,UklGRtauAQBXRUJQVlA4IMquA
   function showGiftReveal() {
     const overlay = document.getElementById('gift-overlay');
     if (!overlay) return;
+    overlay.classList.remove('xg-instant');
     const g = CFG.giftReveal || {};
     const heroSrc = IMGS[g.heroImg || 'd1_hero'] || '';
 
@@ -5108,6 +5519,15 @@ window.IMG_MAP = {"d1_cambria":"data:image/webp;base64,UklGRtauAQBXRUJQVlA4IMquA
             '<button type="button" class="lux-btn lux-btn-ghost btn-tactile" data-sim="">Real Clock</button>' +
           '</div>' +
         '</div>' +
+        '<div class="xmas-admin-section">' +
+          '<div class="kicker">Christmas Morning Gift Preview</div>' +
+          '<p class="xmas-admin-note">Christmas seal is currently <b>' + (CFG.christmasSealEnabled === true ? 'ON' : 'OFF') + '</b> &middot; Gift ' + (xmasUnwrapped() ? 'already unwrapped on this device' : 'not yet unwrapped') + '</p>' +
+          '<div class="xmas-admin-btns">' +
+            '<button type="button" class="lux-btn lux-btn-ghost btn-tactile" id="adm-xmas-sealed">Preview Sealed (Before 5 AM)</button>' +
+            '<button type="button" class="lux-btn btn-tactile" id="adm-xmas-unwrap">Preview Magical Unwrap (After 5 AM)</button>' +
+            '<button type="button" class="lux-btn lux-btn-ghost btn-tactile" id="adm-xmas-reset">Reset Unwrap State</button>' +
+          '</div>' +
+        '</div>' +
         '<div class="mem-action-row" style="margin-top:18px;">' +
           '<button type="button" class="lux-btn btn-tactile" id="adm-preview-unveil">Preview Seal Unveil</button>' +
           '<button type="button" class="lux-btn lux-btn-ghost btn-tactile" id="adm-replay-gift">Replay Gift Reveal</button>' +
@@ -5115,7 +5535,7 @@ window.IMG_MAP = {"d1_cambria":"data:image/webp;base64,UklGRtauAQBXRUJQVlA4IMquA
       '</div>';
 
     modal.classList.add('open');
-    document.getElementById('admin-close-btn').onclick = () => modal.classList.remove('open');
+    document.getElementById('admin-close-btn').onclick = () => { modal.classList.remove('open'); if (!xmas.active) modal.classList.remove('over-xmas'); };
     document.getElementById('adm-toggle-locks').onclick = () => {
       state.locksPreview = !state.locksPreview;
       lsSet('locksPreview', state.locksPreview);
@@ -5139,6 +5559,19 @@ window.IMG_MAP = {"d1_cambria":"data:image/webp;base64,UklGRtauAQBXRUJQVlA4IMquA
     document.getElementById('adm-preview-unveil').onclick = () => {
       modal.classList.remove('open');
       triggerSealUnveil('day5');
+    };
+    document.getElementById('adm-xmas-sealed').onclick = () => {
+      modal.classList.remove('open');
+      showChristmasSeal('sealed', true);
+    };
+    document.getElementById('adm-xmas-unwrap').onclick = () => {
+      modal.classList.remove('open');
+      showChristmasSeal('ready', true);
+    };
+    document.getElementById('adm-xmas-reset').onclick = () => {
+      xmasSetUnwrapped(false);
+      openAdminModal();
+      showToast('Unwrap state reset');
     };
     document.getElementById('adm-replay-gift').onclick = () => {
       modal.classList.remove('open');
@@ -5645,6 +6078,542 @@ window.IMG_MAP = {"d1_cambria":"data:image/webp;base64,UklGRtauAQBXRUJQVlA4IMquA
     });
   }
 
+
+  /* ========================================================================
+     CHRISTMAS MORNING LUXURY GIFT SEAL & MAGICAL UNWRAP
+     Sealed until CFG.christmasUnlockIso (5:00 AM CT, Dec 25) when
+     CFG.christmasSealEnabled is true. Previews launch from Thomas's Controls.
+     ======================================================================== */
+  const XMAS_KEY = 'sdju_gift_unwrapped_v1';
+  const xmas = { active: false, mode: null, preview: false, raf: null, timers: [], unwrapping: false, actx: null, resize: null };
+
+  function xmasUnwrapped() {
+    try { return localStorage.getItem(XMAS_KEY) === 'true'; } catch (e) { return false; }
+  }
+  function xmasSetUnwrapped(v) {
+    try { if (v) localStorage.setItem(XMAS_KEY, 'true'); else localStorage.removeItem(XMAS_KEY); } catch (e) {}
+  }
+  function xmasUnlockMs() {
+    const t = Date.parse(CFG.christmasUnlockIso || '2026-12-25T05:00:00-06:00');
+    return isNaN(t) ? Date.parse('2026-12-25T05:00:00-06:00') : t;
+  }
+  function xmasShouldSeal() {
+    return CFG.christmasSealEnabled === true && !xmasUnwrapped();
+  }
+  function xmasLater(fn, ms) { const id = setTimeout(fn, ms); xmas.timers.push(id); return id; }
+  function xmasClearTimers() { xmas.timers.forEach(clearTimeout); xmas.timers = []; }
+
+  function xmasGiftSvg() {
+    return '' +
+    '<svg class="xg-svg" viewBox="0 0 400 420" aria-hidden="true" focusable="false">' +
+    '<defs>' +
+      '<linearGradient id="xgBody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0A1020"/><stop offset=".12" stop-color="#16233D"/><stop offset=".42" stop-color="#1B2B4B"/><stop offset=".78" stop-color="#121C33"/><stop offset="1" stop-color="#080D18"/></linearGradient>' +
+      '<linearGradient id="xgBodyV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".18" stop-color="#000" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient>' +
+      '<linearGradient id="xgLidTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A3C63"/><stop offset=".45" stop-color="#1C2B4B"/><stop offset="1" stop-color="#101A2E"/></linearGradient>' +
+      '<linearGradient id="xgLidFront" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0B1120"/><stop offset=".14" stop-color="#1A2947"/><stop offset=".45" stop-color="#20325A"/><stop offset=".8" stop-color="#14203A"/><stop offset="1" stop-color="#090E1A"/></linearGradient>' +
+      '<linearGradient id="xgCavity" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03050A"/><stop offset="1" stop-color="#1A1408"/></linearGradient>' +
+      '<radialGradient id="xgInnerLight" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#FFF6DC"/><stop offset=".35" stop-color="#F3D89A" stop-opacity=".95"/><stop offset=".75" stop-color="#D9BC82" stop-opacity=".45"/><stop offset="1" stop-color="#D9BC82" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="xgBeam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFF1CC" stop-opacity=".85"/><stop offset=".45" stop-color="#F1D79C" stop-opacity=".38"/><stop offset="1" stop-color="#E9CC8C" stop-opacity="0"/></linearGradient>' +
+      '<linearGradient id="xgRibV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E6E36"/><stop offset=".18" stop-color="#C9A765"/><stop offset=".42" stop-color="#F6E7C2"/><stop offset=".58" stop-color="#E3C98F"/><stop offset=".85" stop-color="#B8934F"/><stop offset="1" stop-color="#7E612E"/></linearGradient>' +
+      '<linearGradient id="xgRibH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A6A33"/><stop offset=".2" stop-color="#C9A765"/><stop offset=".45" stop-color="#F7E9C6"/><stop offset=".62" stop-color="#E1C68B"/><stop offset=".86" stop-color="#B6914D"/><stop offset="1" stop-color="#7C5F2C"/></linearGradient>' +
+      '<linearGradient id="xgBow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8EBCB"/><stop offset=".3" stop-color="#E2C88D"/><stop offset=".62" stop-color="#C6A15C"/><stop offset="1" stop-color="#8C6C34"/></linearGradient>' +
+      '<linearGradient id="xgBowIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E471E"/><stop offset="1" stop-color="#A98647"/></linearGradient>' +
+      '<linearGradient id="xgTail" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9C7A3C"/><stop offset=".4" stop-color="#F1DDAE"/><stop offset=".7" stop-color="#D3B473"/><stop offset="1" stop-color="#8A6A30"/></linearGradient>' +
+      '<radialGradient id="xgWax" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#FBEFC9"/><stop offset=".38" stop-color="#E6CC93"/><stop offset=".72" stop-color="#C29E58"/><stop offset="1" stop-color="#7F622F"/></radialGradient>' +
+      '<radialGradient id="xgFloor" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#D9BC82" stop-opacity=".22"/><stop offset="1" stop-color="#D9BC82" stop-opacity="0"/></radialGradient>' +
+      '<pattern id="xgPaper" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".45" fill="#F6F1E7" fill-opacity=".035"/><circle cx="4.5" cy="4.5" r=".4" fill="#000" fill-opacity=".12"/></pattern>' +
+      '<filter id="xgSoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>' +
+      '<filter id="xgBlur3" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>' +
+    '</defs>' +
+
+    '<ellipse class="xg-floor-glow" cx="200" cy="368" rx="175" ry="30" fill="url(#xgFloor)"/>' +
+    '<ellipse class="xg-shadow" cx="200" cy="366" rx="132" ry="15" fill="#000" opacity=".62" filter="url(#xgSoft)"/>' +
+
+    /* light column rising out of the box (revealed on unwrap) */
+    '<g class="xg-beam"><polygon points="96,190 304,190 372,0 28,0" fill="url(#xgBeam)"/></g>' +
+
+    /* box body */
+    '<g class="xg-body">' +
+      '<rect x="72" y="186" width="256" height="176" rx="5" fill="url(#xgBody)"/>' +
+      '<rect x="72" y="186" width="256" height="176" rx="5" fill="url(#xgPaper)"/>' +
+      '<rect x="72" y="186" width="256" height="176" rx="5" fill="url(#xgBodyV)"/>' +
+      '<rect x="80" y="194" width="240" height="160" rx="2" fill="none" stroke="#D9BC82" stroke-opacity=".34" stroke-width=".9"/>' +
+      '<rect x="83" y="197" width="234" height="154" rx="1.5" fill="none" stroke="#D9BC82" stroke-opacity=".12" stroke-width=".6"/>' +
+      '<path d="M73 190 L73 358" stroke="#F6F1E7" stroke-opacity=".07" stroke-width="1.2"/>' +
+      /* horizontal ribbon band */
+      '<g class="xg-rib-h-body">' +
+        '<rect x="72" y="252" width="256" height="36" fill="url(#xgRibH)"/>' +
+        '<path d="M72 259 H328" stroke="#FFF6DC" stroke-opacity=".45" stroke-width=".8"/>' +
+        '<path d="M72 282 H328" stroke="#5E471E" stroke-opacity=".35" stroke-width=".8"/>' +
+      '</g>' +
+      /* vertical ribbon */
+      '<g class="xg-rib-v-body">' +
+        '<rect x="181" y="186" width="38" height="176" fill="url(#xgRibV)"/>' +
+        '<path d="M188 186 V362" stroke="#FFF6DC" stroke-opacity=".5" stroke-width=".9"/>' +
+        '<path d="M213 186 V362" stroke="#5E471E" stroke-opacity=".35" stroke-width=".8"/>' +
+      '</g>' +
+      '<rect x="181" y="252" width="38" height="36" fill="#000" opacity=".08"/>' +
+    '</g>' +
+
+    /* open top / cavity + inner glow (visible once lid lifts) */
+    '<g class="xg-cavity">' +
+      '<polygon points="72,186 92,168 328,168 308,186" fill="url(#xgCavity)"/>' +
+      '<polygon points="308,186 328,168 328,186" fill="#05080F"/>' +
+      '<ellipse class="xg-inner-light" cx="200" cy="178" rx="112" ry="20" fill="url(#xgInnerLight)"/>' +
+    '</g>' +
+
+    /* lid */
+    '<g class="xg-lid">' +
+      '<g class="xg-lid-inner">' +
+        '<polygon points="60,146 82,124 342,124 320,146" fill="url(#xgLidTop)"/>' +
+        '<polygon points="60,146 82,124 342,124 320,146" fill="url(#xgPaper)"/>' +
+        '<polygon points="320,146 342,124 342,170 320,192" fill="#0A101D"/>' +
+        '<rect x="60" y="146" width="260" height="46" rx="3" fill="url(#xgLidFront)"/>' +
+        '<rect x="60" y="146" width="260" height="46" rx="3" fill="url(#xgPaper)"/>' +
+        '<polygon points="68,132 84,128 336,128 322,140 70,140" fill="none" stroke="#D9BC82" stroke-opacity=".3" stroke-width=".8"/>' +
+        '<rect x="68" y="152" width="244" height="34" rx="1.5" fill="none" stroke="#D9BC82" stroke-opacity=".36" stroke-width=".9"/>' +
+        '<path d="M60 147 H320" stroke="#EFE0BF" stroke-opacity=".28" stroke-width="1"/>' +
+        '<path d="M60 190.5 H320 L342 168.5" stroke="#D9BC82" stroke-opacity=".55" stroke-width="1.1" fill="none"/>' +
+        /* lid ribbons */
+        '<g class="xg-rib-h-lid">' +
+          '<polygon points="60,160 320,160 320,174 60,174" fill="url(#xgRibH)"/>' +
+          '<polygon points="320,160 342,138 342,152 320,174" fill="#A5833F"/>' +
+        '</g>' +
+        '<g class="xg-rib-v-lid">' +
+          '<polygon points="181,146 219,146 219,192 181,192" fill="url(#xgRibV)"/>' +
+          '<polygon points="181,146 203,124 241,124 219,146" fill="url(#xgRibV)"/>' +
+          '<path d="M188 146 V192" stroke="#FFF6DC" stroke-opacity=".5" stroke-width=".9"/>' +
+          '<path d="M188 146 L210 124" stroke="#FFF6DC" stroke-opacity=".45" stroke-width=".9"/>' +
+        '</g>' +
+      '</g>' +
+    '</g>' +
+
+    /* bow */
+    '<g class="xg-bow">' +
+      '<g class="xg-tail xg-tail-l"><path d="M196 140 C176 150 150 176 128 206 C138 206 146 210 150 214 C168 186 184 160 202 146 Z" fill="url(#xgTail)"/><path d="M128 206 L138 215 L150 214 C146 210 138 206 128 206Z" fill="#6E5326"/></g>' +
+      '<g class="xg-tail xg-tail-r"><path d="M204 140 C226 150 252 178 276 208 C266 208 258 212 254 216 C236 188 216 160 198 146 Z" fill="url(#xgTail)"/><path d="M276 208 L266 217 L254 216 C258 212 266 208 276 208Z" fill="#6E5326"/></g>' +
+      '<g class="xg-loop xg-loop-l">' +
+        '<path d="M198 136 C176 96 108 92 104 118 C100 142 160 150 198 140 Z" fill="url(#xgBow)"/>' +
+        '<path d="M192 136 C170 112 124 108 118 121 C126 134 164 140 192 138 Z" fill="url(#xgBowIn)" opacity=".85"/>' +
+        '<path d="M118 112 C140 100 176 108 192 128" stroke="#FFF6DC" stroke-opacity=".55" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
+      '</g>' +
+      '<g class="xg-loop xg-loop-r">' +
+        '<path d="M202 136 C224 96 292 92 296 118 C300 142 240 150 202 140 Z" fill="url(#xgBow)"/>' +
+        '<path d="M208 136 C230 112 276 108 282 121 C274 134 236 140 208 138 Z" fill="url(#xgBowIn)" opacity=".85"/>' +
+        '<path d="M282 112 C260 100 224 108 208 128" stroke="#FFF6DC" stroke-opacity=".55" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
+      '</g>' +
+      '<g class="xg-knot"><path d="M188 126 C188 120 212 120 212 126 L214 146 C214 151 186 151 186 146 Z" fill="url(#xgBow)"/><path d="M192 124 V148" stroke="#FFF6DC" stroke-opacity=".45" stroke-width="1"/></g>' +
+    '</g>' +
+
+    /* wax seal */
+    '<g class="xg-wax">' +
+      '<circle class="xg-seal-ring" cx="200" cy="138" r="24" fill="none" stroke="#F6E3B0" stroke-width="1.4"/>' +
+      '<g class="xg-wax-half xg-wax-l">' +
+        '<path d="M200 115 C206 113 210 116 214 115 C219 114 224 118 224 122 C228 126 226 131 226 136 C228 141 225 146 222 149 C220 154 214 154 210 156 C206 160 202 158 200 160 L200 138 Z" fill="url(#xgWax)"/>' +
+      '</g>' +
+      '<g class="xg-wax-half xg-wax-r">' +
+        '<path d="M200 115 C194 113 190 116 186 115 C181 114 176 118 176 122 C172 126 174 131 174 136 C172 141 175 146 178 149 C180 154 186 154 190 156 C194 160 198 158 200 160 L200 138 Z" fill="url(#xgWax)"/>' +
+      '</g>' +
+      '<g class="xg-wax-text">' +
+        '<circle cx="200" cy="138" r="18.5" fill="none" stroke="#6E5326" stroke-opacity=".55" stroke-width=".9"/>' +
+        '<circle cx="200" cy="138" r="17" fill="none" stroke="#FFF3D2" stroke-opacity=".45" stroke-width=".6"/>' +
+        '<text x="200" y="143.5" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="14" fill="#5A431C" fill-opacity=".9" letter-spacing=".5">T<tspan font-style="italic" font-size="11"> &amp; </tspan>J</text>' +
+        '<path d="M186 124 C192 119 204 118 211 121" stroke="#FFF8E4" stroke-opacity=".6" stroke-width="1.4" fill="none" stroke-linecap="round"/>' +
+      '</g>' +
+    '</g>' +
+    '</svg>';
+  }
+
+  function xmasMarkup() {
+    return '' +
+      '<div class="xg-bg" aria-hidden="true"></div>' +
+      '<canvas class="xg-canvas" id="xg-canvas" aria-hidden="true"></canvas>' +
+      '<button type="button" class="xg-exit" id="xg-exit" hidden>Exit Preview</button>' +
+      '<div class="xg-stage">' +
+        '<div class="xg-preview-tag" id="xg-preview-tag" hidden>Preview</div>' +
+      '<div class="xg-copy xg-copy-top">' +
+          '<div class="xg-eyebrow" id="xg-eyebrow">For Jill</div>' +
+          '<h1 class="xg-title" id="xg-title">A Christmas Morning Surprise</h1>' +
+          '<div class="xg-rule" aria-hidden="true"><span></span><i></i><span></span></div>' +
+        '</div>' +
+        '<div class="xg-gift-wrap">' +
+          '<div class="xg-aura" aria-hidden="true"></div>' +
+          '<button type="button" class="xg-gift" id="xg-gift" aria-label="Christmas gift">' +
+            '<span class="xg-float">' + xmasGiftSvg() + '</span>' +
+          '</button>' +
+        '</div>' +
+        '<div class="xg-copy xg-copy-bottom" id="xg-bottom"></div>' +
+        '<div class="xg-whisper" id="xg-whisper" role="status" aria-live="polite"></div>' +
+      '</div>' +
+      '<button type="button" class="xg-monogram" id="xg-monogram" aria-label="T &amp; J" tabindex="-1">T<span>&amp;</span>J</button>' +
+      '<div class="xg-flash" aria-hidden="true"></div>';
+  }
+
+  function xmasCountdownParts(ms) {
+    const left = Math.max(0, ms);
+    const s = Math.floor(left / 1000);
+    const pad = (n) => (n < 10 ? '0' : '') + n;
+    return [pad(Math.floor(s / 86400)), pad(Math.floor((s % 86400) / 3600)), pad(Math.floor((s % 3600) / 60)), pad(s % 60)];
+  }
+
+  function xmasCountdownHtml(ms) {
+    const [d, h, m, ss] = xmasCountdownParts(ms);
+    const cell = (v, l) => '<div class="xg-cd-cell"><span class="xg-cd-num">' + v + '</span><span class="xg-cd-lbl">' + l + '</span></div>';
+    return '<div class="xg-countdown" aria-label="Countdown to Christmas morning">' +
+      cell(d, 'Days') + '<span class="xg-cd-dot">&middot;</span>' + cell(h, 'Hrs') + '<span class="xg-cd-dot">&middot;</span>' +
+      cell(m, 'Min') + '<span class="xg-cd-dot">&middot;</span>' + cell(ss, 'Sec') + '</div>' +
+      '<div class="xg-sub">Opens Christmas Morning &middot; 5:00 AM</div>';
+  }
+
+  function xmasRenderBottom(ov) {
+    const bottom = ov.querySelector('#xg-bottom');
+    const eyebrow = ov.querySelector('#xg-eyebrow');
+    const title = ov.querySelector('#xg-title');
+    if (xmas.mode === 'sealed') {
+      eyebrow.textContent = 'For Jill';
+      title.textContent = 'A Christmas Morning Surprise';
+      bottom.innerHTML = xmasCountdownHtml(xmasUnlockMs() - Date.now());
+    } else {
+      eyebrow.textContent = 'A Gift For You';
+      title.textContent = 'Merry Christmas, Jill';
+      bottom.innerHTML = '<button type="button" class="xg-tap-pill" id="xg-tap-pill"><span>Tap the gift to unwrap</span></button>';
+      const pill = bottom.querySelector('#xg-tap-pill');
+      if (pill) pill.addEventListener('click', () => xmasStartUnwrap());
+    }
+  }
+
+  function xmasTickCountdown(ov) {
+    if (!xmas.active || xmas.mode !== 'sealed') return;
+    const left = xmasUnlockMs() - Date.now();
+    if (left <= 0 && !xmas.preview) {
+      xmasSetMode(ov, 'ready');
+      return;
+    }
+    const nums = ov.querySelectorAll('#xg-bottom .xg-cd-num');
+    if (!nums.length) xmasRenderBottom(ov);
+    else xmasCountdownParts(left).forEach((v, i) => { if (nums[i] && nums[i].textContent !== v) nums[i].textContent = v; });
+    xmasLater(() => xmasTickCountdown(ov), 1000 - (Date.now() % 1000) + 5);
+  }
+
+  function xmasSetMode(ov, mode) {
+    xmas.mode = mode;
+    ov.classList.toggle('is-sealed', mode === 'sealed');
+    ov.classList.toggle('is-ready', mode === 'ready');
+    xmasRenderBottom(ov);
+    if (mode === 'sealed') xmasLater(() => xmasTickCountdown(ov), 1000 - (Date.now() % 1000) + 5);
+  }
+
+  /* ---- golden stardust canvas ---- */
+  function xmasStartCanvas(ov) {
+    const canvas = ov.querySelector('#xg-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let W = 0, H = 0, dpr = 1;
+    function size() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = ov.clientWidth || window.innerWidth;
+      H = ov.clientHeight || window.innerHeight;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    size();
+    xmas.resize = size;
+    window.addEventListener('resize', size);
+
+    const sprite = document.createElement('canvas');
+    sprite.width = sprite.height = 64;
+    const sctx = sprite.getContext('2d');
+    const grd = sctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grd.addColorStop(0, 'rgba(255, 248, 226, 1)');
+    grd.addColorStop(0.22, 'rgba(246, 224, 170, 0.85)');
+    grd.addColorStop(0.55, 'rgba(217, 188, 130, 0.28)');
+    grd.addColorStop(1, 'rgba(217, 188, 130, 0)');
+    sctx.fillStyle = grd;
+    sctx.fillRect(0, 0, 64, 64);
+
+    const dust = Array.from({ length: REDUCED_MOTION ? 0 : 46 }, () => ({
+      x: Math.random(), y: Math.random(), r: 1.2 + Math.random() * 2.6,
+      vy: 0.00012 + Math.random() * 0.00028, ph: Math.random() * Math.PI * 2,
+      sw: 0.004 + Math.random() * 0.012, sp: 0.0004 + Math.random() * 0.0008,
+      a: 0.25 + Math.random() * 0.55, tw: 0.001 + Math.random() * 0.002
+    }));
+    let burst = [];
+    xmas.burst = (cx, cy, n) => {
+      for (let i = 0; i < n; i++) {
+        const ang = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.25;
+        const sp = 1.2 + Math.random() * 4.2;
+        burst.push({
+          x: cx + (Math.random() - 0.5) * 90, y: cy + (Math.random() - 0.5) * 10,
+          vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 1.2,
+          r: 1.4 + Math.random() * 3.4, life: 1, decay: 0.006 + Math.random() * 0.009,
+          ph: Math.random() * 6.28, star: Math.random() < 0.22, rot: Math.random() * 6.28
+        });
+      }
+    };
+    xmas.sparkAt = (cx, cy, n) => {
+      for (let i = 0; i < n; i++) {
+        const ang = Math.random() * Math.PI * 2, sp = 0.6 + Math.random() * 2.4;
+        burst.push({ x: cx, y: cy, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 0.8, r: 1 + Math.random() * 2.4,
+          life: 1, decay: 0.012 + Math.random() * 0.012, ph: Math.random() * 6.28, star: Math.random() < 0.3, rot: 0 });
+      }
+    };
+    let t0 = performance.now();
+    function drawStar(x, y, r, rot, alpha) {
+      ctx.save();
+      ctx.translate(x, y); ctx.rotate(rot);
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = 'rgba(255, 240, 200, 0.95)';
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      ctx.moveTo(-r * 2.4, 0); ctx.lineTo(r * 2.4, 0);
+      ctx.moveTo(0, -r * 2.4); ctx.lineTo(0, r * 2.4);
+      ctx.stroke();
+      ctx.restore();
+    }
+    function frame(now) {
+      if (!xmas.active) { xmas.raf = null; return; }
+      const t = now - t0;
+      ctx.clearRect(0, 0, W, H);
+      const ready = xmas.mode === 'ready' || xmas.unwrapping;
+      for (const p of dust) {
+        p.y -= p.vy * (ready ? 1.6 : 1);
+        if (p.y < -0.03) { p.y = 1.03; p.x = Math.random(); }
+        const x = (p.x + Math.sin(t * p.sp + p.ph) * p.sw) * W;
+        const y = p.y * H;
+        const a = p.a * (0.65 + 0.35 * Math.sin(t * p.tw + p.ph)) * (ready ? 1.25 : 1);
+        const r = p.r * (ready ? 1.25 : 1);
+        ctx.globalAlpha = Math.min(1, a);
+        ctx.drawImage(sprite, x - r * 3, y - r * 3, r * 6, r * 6);
+      }
+      for (let i = burst.length - 1; i >= 0; i--) {
+        const b = burst[i];
+        b.life -= b.decay;
+        if (b.life <= 0) { burst.splice(i, 1); continue; }
+        b.ph += 0.08;
+        b.x += b.vx + Math.sin(b.ph) * 0.6;
+        b.y += b.vy;
+        b.vy += 0.012;
+        b.vx *= 0.992;
+        b.rot += 0.03;
+        const a = Math.max(0, Math.min(1, b.life * 1.2));
+        ctx.globalAlpha = a;
+        ctx.drawImage(sprite, b.x - b.r * 3.2, b.y - b.r * 3.2, b.r * 6.4, b.r * 6.4);
+        if (b.star) drawStar(b.x, b.y, b.r, b.rot, a * 0.8);
+      }
+      ctx.globalAlpha = 1;
+      xmas.raf = requestAnimationFrame(frame);
+    }
+    if (!REDUCED_MOTION) xmas.raf = requestAnimationFrame(frame);
+  }
+
+  /* ---- synthesized celesta / harp shimmer (offline, no audio files) ---- */
+  function xmasPrimeAudio() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!xmas.actx) xmas.actx = new AC();
+      if (xmas.actx.state === 'suspended') xmas.actx.resume().catch(() => {});
+    } catch (e) {}
+  }
+  function xmasChime(kind) {
+    try {
+      const ac = xmas.actx;
+      if (!ac) return;
+      const now = ac.currentTime + 0.02;
+      const master = ac.createGain();
+      master.gain.value = 0.9;
+      master.connect(ac.destination);
+      const note = (freq, t, dur, vol, type) => {
+        const o = ac.createOscillator();
+        const g = ac.createGain();
+        o.type = type || 'sine';
+        o.frequency.value = freq;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        o.connect(g); g.connect(master);
+        o.start(t); o.stop(t + dur + 0.05);
+        // soft bell overtone
+        const o2 = ac.createOscillator();
+        const g2 = ac.createGain();
+        o2.type = 'sine';
+        o2.frequency.value = freq * 2.76;
+        g2.gain.setValueAtTime(0.0001, t);
+        g2.gain.exponentialRampToValueAtTime(vol * 0.18, t + 0.01);
+        g2.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.45);
+        o2.connect(g2); g2.connect(master);
+        o2.start(t); o2.stop(t + dur);
+      };
+      if (kind === 'sealed') {
+        note(659.25, now, 1.1, 0.05);
+        note(987.77, now + 0.12, 1.2, 0.035);
+      } else {
+        const seq = [1046.5, 1318.5, 1568.0, 1975.5, 2093.0, 2637.0, 3136.0];
+        seq.forEach((f, i) => note(f, now + i * 0.16, 1.6, 0.07 - i * 0.004));
+        [523.25, 659.25, 784.0].forEach((f, i) => note(f, now + 1.25 + i * 0.05, 2.2, 0.03, 'triangle'));
+        [2093, 2349, 2637, 3136, 3520, 3951].forEach((f, i) => note(f, now + 1.9 + i * 0.07, 1.1, 0.025));
+      }
+    } catch (e) {}
+  }
+
+  function xmasGiftCenter(ov) {
+    const svg = ov.querySelector('.xg-svg');
+    const r = svg ? svg.getBoundingClientRect() : null;
+    const o = ov.getBoundingClientRect();
+    if (!r) return { x: o.width / 2, y: o.height / 2, s: 1 };
+    const s = r.width / 400;
+    return { x: r.left - o.left + 200 * s, y: r.top - o.top + 180 * s, sealY: r.top - o.top + 138 * s, s };
+  }
+
+  function xmasWhisper(ov, msg) {
+    const w = ov.querySelector('#xg-whisper');
+    if (!w) return;
+    w.textContent = msg;
+    w.classList.add('show');
+    clearTimeout(xmas.whisperTimer);
+    xmas.whisperTimer = setTimeout(() => w.classList.remove('show'), 2600);
+  }
+
+  function xmasOnGiftTap(ov) {
+    if (xmas.unwrapping) return;
+    xmasPrimeAudio();
+    if (xmas.mode === 'sealed') {
+      const gift = ov.querySelector('.xg-gift');
+      gift.classList.remove('wobble');
+      void gift.offsetWidth;
+      gift.classList.add('wobble');
+      xmasChime('sealed');
+      xmasWhisper(ov, 'Patience, love \u2014 opens at 5:00 AM Christmas morning.');
+      return;
+    }
+    xmasStartUnwrap();
+  }
+
+  function xmasStartUnwrap() {
+    const ov = document.getElementById('xmas-seal');
+    if (!ov || !xmas.active || xmas.unwrapping || xmas.mode !== 'ready') return;
+    xmas.unwrapping = true;
+    xmasPrimeAudio();
+    xmasChime('unwrap');
+    if (navigator.vibrate) { try { navigator.vibrate([18, 40, 12]); } catch (e) {} }
+
+    const finish = () => xmasFinishUnwrap(ov);
+    if (REDUCED_MOTION) {
+      ov.classList.add('is-revealing');
+      xmasLater(finish, 650);
+      return;
+    }
+    ov.classList.add('is-unwrapping', 'phase-awaken');
+    const c = xmasGiftCenter(ov);
+    xmasLater(() => { if (xmas.sparkAt) xmas.sparkAt(c.x, c.sealY, 26); }, 380);
+    xmasLater(() => ov.classList.add('phase-ribbon'), 500);
+    xmasLater(() => {
+      ov.classList.add('phase-lid');
+      let n = 0;
+      const pour = () => {
+        if (!xmas.active || n > 9) return;
+        const cc = xmasGiftCenter(ov);
+        if (xmas.burst) xmas.burst(cc.x, cc.y - 10 * cc.s, 16);
+        n++;
+        xmasLater(pour, 110);
+      };
+      pour();
+    }, 1200);
+    xmasLater(() => ov.classList.add('is-revealing'), 2200);
+    xmasLater(finish, 3250);
+  }
+
+  function xmasFinishUnwrap(ov) {
+    if (!xmas.active) return;
+    if (!xmas.preview) xmasSetUnwrapped(true);
+    // Always land on the Opening Welcome Letter
+    showGiftReveal();
+    const letter = document.getElementById('gift-overlay');
+    if (letter) { letter.scrollTop = 0; letter.classList.add('xg-instant'); }
+    xmasClose(true);
+  }
+
+  function xmasClose(keepLetter) {
+    const ov = document.getElementById('xmas-seal');
+    xmasClearTimers();
+    if (xmas.raf) { cancelAnimationFrame(xmas.raf); xmas.raf = null; }
+    if (xmas.resize) { window.removeEventListener('resize', xmas.resize); xmas.resize = null; }
+    xmas.active = false;
+    xmas.unwrapping = false;
+    xmas.preview = false;
+    document.body.classList.remove('xmas-sealed');
+    const shell = document.querySelector('.app-shell');
+    if (shell) { shell.removeAttribute('aria-hidden'); shell.inert = false; }
+    if (ov) ov.remove();
+    if (!keepLetter) {
+      const letter = document.getElementById('gift-overlay');
+      if (letter && !letter.hidden && !state.giftSeen) { /* leave as-is */ }
+    }
+  }
+
+  function showChristmasSeal(mode, preview) {
+    let ov = document.getElementById('xmas-seal');
+    if (ov) xmasClose(false);
+    ov = document.createElement('div');
+    ov.id = 'xmas-seal';
+    ov.className = 'xmas-seal' + (preview ? ' is-preview' : '');
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.setAttribute('aria-label', 'A Christmas morning surprise for Jill');
+    ov.innerHTML = xmasMarkup();
+    document.body.appendChild(ov);
+    xmas.active = true;
+    xmas.preview = !!preview;
+    xmas.unwrapping = false;
+    document.body.classList.add('xmas-sealed');
+    const shell = document.querySelector('.app-shell');
+    if (shell) { shell.setAttribute('aria-hidden', 'true'); try { shell.inert = true; } catch (e) {} }
+    const letter = document.getElementById('gift-overlay');
+    if (letter && !letter.hidden) { letter.hidden = true; stopAmbientCanvases(); }
+
+    const exit = ov.querySelector('#xg-exit');
+    const ptag = ov.querySelector('#xg-preview-tag');
+    if (preview && ptag) ptag.hidden = false;
+    if (preview && exit) {
+      exit.hidden = false;
+      exit.addEventListener('click', () => {
+        xmasClose(false);
+        showToast('Preview closed');
+      });
+    }
+
+    xmasSetMode(ov, mode);
+    xmasStartCanvas(ov);
+
+    ov.querySelector('#xg-gift').addEventListener('click', () => xmasOnGiftTap(ov));
+    ov.addEventListener('pointerdown', () => xmasPrimeAudio(), { passive: true });
+
+    // Discreet Thomas access: triple-tap or long-press the faint monogram
+    const mono = ov.querySelector('#xg-monogram');
+    let taps = 0, tapTimer = null, pressTimer = null, longFired = false;
+    const openAdmin = () => {
+      taps = 0;
+      document.getElementById('admin-modal').classList.add('over-xmas');
+      openAdminModal();
+    };
+    mono.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (longFired) { longFired = false; return; }
+      taps++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { taps = 0; }, 1200);
+      if (taps >= 3) openAdmin();
+    });
+    const startPress = () => { pressTimer = setTimeout(() => { longFired = true; openAdmin(); }, 1100); };
+    const cancelPress = () => clearTimeout(pressTimer);
+    mono.addEventListener('pointerdown', startPress);
+    mono.addEventListener('pointerup', cancelPress);
+    mono.addEventListener('pointerleave', cancelPress);
+    mono.addEventListener('pointercancel', cancelPress);
+    mono.addEventListener('contextmenu', (e) => e.preventDefault());
+  }
+
   async function boot() {
     buildStopRegistry();
     state.memories = await loadAllMemories();
@@ -5667,7 +6636,9 @@ window.IMG_MAP = {"d1_cambria":"data:image/webp;base64,UklGRtauAQBXRUJQVlA4IMquA
     }
 
     renderCurrentView();
-    if (sc === 'hotel') {
+    if (xmasShouldSeal()) {
+      showChristmasSeal(Date.now() >= xmasUnlockMs() ? 'ready' : 'sealed', false);
+    } else if (sc === 'hotel') {
       openHotelSheet();
     } else if (!state.giftSeen) {
       showGiftReveal();
